@@ -1,6 +1,6 @@
 /**
  * `Cache-Control` for an answer that changes when NNKF publishes a list: which
- * lists there are, and which one is current.
+ * lists there are, which one is current, and a species across the lists.
  */
 export const UNTIL_NEXT_LIST = 'public, max-age=300, s-maxage=300';
 

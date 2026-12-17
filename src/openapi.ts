@@ -21,6 +21,11 @@ export const OPENAPI_CONFIG = {
       description:
         'The lists of Norwegian bird names that Norsk navnekomité for fugl (NNKF) has published.',
     },
+    {
+      name: 'Species',
+      description:
+        'Bird species by Avibase ID, with their Norwegian names across the lists.',
+    },
   ],
 };
 

@@ -10,6 +10,7 @@ import { addHealth } from './routes/health.js';
 import { addNameListSpecies } from './routes/name-list-species.js';
 import { addNameListTaxa } from './routes/name-list-taxa.js';
 import { addNameLists } from './routes/name-lists.js';
+import { addSpecies } from './routes/species.js';
 
 /** The API over a database: every route, its OpenAPI document and the reference page. */
 export function createApp(db: Db) {
@@ -34,6 +35,7 @@ export function createApp(db: Db) {
   addNameLists(app, db);
   addNameListSpecies(app, db);
   addNameListTaxa(app, db);
+  addSpecies(app, db);
 
   app.doc31(OPENAPI_PATH, OPENAPI_CONFIG);
   app.get('/', Scalar({ url: OPENAPI_PATH, pageTitle: 'BirdLife Norge API' }));

@@ -56,8 +56,8 @@ name list is never retired (ADR 0020 rule 4 in `birdlifenorge/web`).
 **Answers say how long they hold** (`src/cache.ts`). An answer from one
 published list is cached for an hour in a browser and a day in a shared
 cache: its names never change, but in alpha its shape can. An answer that
-changes when NNKF publishes a list, which lists there are and where `current`
-leads, is cached for five minutes. `current` redirects to the list's own
+changes when NNKF publishes a list, which lists there are, where `current`
+leads and a species across the lists, is cached for five minutes. `current` redirects to the list's own
 path, so the long-lived answers are shared by both addresses.
 
 **Open data answers every origin**: `/v1/*` sends
@@ -70,6 +70,11 @@ can be added beside it. A collection that can be long is paged with a cursor:
 
 **A filter that matches nothing answers an empty collection**, not 404; 404
 is for a list that does not exist.
+
+**A species is addressed by its Avibase ID** (`/v1/species/{avibaseId}`) and
+answers from the newest list that has it, with its name in every list. An ID
+the official list no longer has keeps answering, with `isCurrent: false`, so
+a link to a species never breaks when a list is published.
 
 **Fields say which name they hold**: `norwegianName`, `scientificName`,
 `englishName`, never a bare `name`.
@@ -91,6 +96,7 @@ errors already answer that way from `src/app.ts`.
 | `src/index.ts`             | The default export Vercel serves, on the database `DATABASE_URL` names |
 | `src/cache.ts`             | The `Cache-Control` values the routes answer with                      |
 | `src/name-lists/`          | The queries the name list routes read with                             |
+| `src/species/`             | The queries the species routes read with                               |
 | `scripts/serve.ts`         | The local server for `pnpm dev`, on a Postgres in memory               |
 | `scripts/memory-db.ts`     | That Postgres, with the migrations applied                             |
 | `src/openapi.ts`           | The document's info, servers and tags                                  |

@@ -46,7 +46,7 @@ describe('importNameLists', () => {
       {
         listId: 'ioc-14.1',
         scientificName: 'Cygnus buccinator',
-        avibaseId: 'avibase-A',
+        avibaseId: 'avibase-0000000A',
         method: 'scientific-name',
       },
     ]);
@@ -96,7 +96,7 @@ describe('importNameLists', () => {
 
   it('numbers a versioned list by its release, whatever order the files are in', async () => {
     const loon = {
-      avibaseId: 'avibase-B',
+      avibaseId: 'avibase-0000000B',
       sequence: 20,
       order: 'Gaviiformes',
       family: 'Gaviidae',
@@ -106,7 +106,7 @@ describe('importNameLists', () => {
     };
     const teal = {
       ...aviList.species[0]!,
-      avibaseId: 'avibase-C',
+      avibaseId: 'avibase-0000000C',
       sequence: 9,
       scientificName: 'Anas crecca',
       englishName: 'Green-winged Teal',
@@ -114,7 +114,7 @@ describe('importNameLists', () => {
     // The grebe is in the release and not in the list, so its order and family stay out.
     const grebe = {
       ...loon,
-      avibaseId: 'avibase-D',
+      avibaseId: 'avibase-0000000D',
       sequence: 12,
       order: 'Podicipediformes',
       family: 'Podicipedidae',
@@ -135,13 +135,13 @@ describe('importNameLists', () => {
       ],
       species: [
         {
-          avibaseId: 'avibase-B',
+          avibaseId: 'avibase-0000000B',
           scientificName: 'Gavia immer',
           name: 'islom',
         },
         ...list.species,
         {
-          avibaseId: 'avibase-C',
+          avibaseId: 'avibase-0000000C',
           scientificName: 'Anas crecca',
           name: 'krikkand',
         },
@@ -220,7 +220,7 @@ describe('importNameLists', () => {
   it('refuses a family its AviList release places in two orders', async () => {
     const elsewhere = {
       ...aviList.species[0]!,
-      avibaseId: 'avibase-B',
+      avibaseId: 'avibase-0000000B',
       sequence: 9,
       order: 'Gaviiformes',
       scientificName: 'Anas crecca',
@@ -231,7 +231,7 @@ describe('importNameLists', () => {
       species: [
         ...list.species,
         {
-          avibaseId: 'avibase-B',
+          avibaseId: 'avibase-0000000B',
           scientificName: 'Anas crecca',
           name: 'krikkand',
         },
@@ -389,7 +389,7 @@ describe('importNameLists', () => {
   it('refuses a species its AviList release does not have', async () => {
     const stray = {
       ...list,
-      species: [{ ...list.species[0]!, avibaseId: 'avibase-X' }],
+      species: [{ ...list.species[0]!, avibaseId: 'avibase-0000000X' }],
     };
 
     await expect(

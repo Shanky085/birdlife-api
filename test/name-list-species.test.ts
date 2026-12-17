@@ -32,7 +32,7 @@ describe('a name list’s species, orders and families', () => {
       data: [
         {
           sequence: 1,
-          avibaseId: 'avibase-A',
+          avibaseId: 'avibase-0000000A',
           scientificName: 'Cygnus buccinator',
           norwegianName: 'trompetsvane',
           englishName: 'Trumpeter Swan',
@@ -107,7 +107,7 @@ describe('a name list’s species, orders and families', () => {
 
     expect(body).toMatchObject({
       data: [
-        { norwegianName: 'trompetersvane', avibaseId: 'avibase-A' },
+        { norwegianName: 'trompetersvane', avibaseId: 'avibase-0000000A' },
         {
           norwegianName: 'amerikakrikkand',
           avibaseId: null,

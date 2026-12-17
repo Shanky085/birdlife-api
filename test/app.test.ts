@@ -46,6 +46,7 @@ describe('the API', () => {
       'getNameListSpecies',
       'getNameListOrders',
       'getNameListFamilies',
+      'getSpecies',
     ]);
   });
 

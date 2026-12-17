@@ -51,15 +51,13 @@ export function statusTitle(status: ContentfulStatusCode): string {
 }
 
 /** Answers with a Problem Details body. */
-export function problem(
+export function problem<S extends ContentfulStatusCode>(
   c: Context,
-  status: ContentfulStatusCode,
+  status: S,
   title: string,
   detail?: string
 ) {
-  return c.body(
-    JSON.stringify({ type: 'about:blank', title, status, detail }),
-    status,
-    { 'Content-Type': PROBLEM_MEDIA_TYPE }
-  );
+  return c.json({ type: 'about:blank', title, status, detail }, status, {
+    'Content-Type': PROBLEM_MEDIA_TYPE,
+  });
 }

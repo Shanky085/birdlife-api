@@ -13,7 +13,7 @@ export const aviList: AviListFile = {
   license: 'CC BY 4.0',
   species: [
     {
-      avibaseId: 'avibase-A',
+      avibaseId: 'avibase-0000000A',
       sequence: 4,
       order: 'Anseriformes',
       family: 'Anatidae',
@@ -32,7 +32,7 @@ export const list: NnkfFile = {
   families: [{ scientificName: 'Anatidae', name: 'Andefamilien' }],
   species: [
     {
-      avibaseId: 'avibase-A',
+      avibaseId: 'avibase-0000000A',
       scientificName: 'Cygnus buccinator',
       name: 'trompetsvane',
     },
@@ -51,7 +51,7 @@ export const earlier: EarlierFile = {
       scientificName: 'Cygnus buccinator',
       name: 'trompetersvane',
       family: 'Anatidae',
-      avibaseId: 'avibase-A',
+      avibaseId: 'avibase-0000000A',
     },
     {
       scientificName: 'Anas carolinensis',
@@ -68,13 +68,13 @@ export const wideAviList: AviListFile = {
     ...aviList.species,
     {
       ...aviList.species[0]!,
-      avibaseId: 'avibase-C',
+      avibaseId: 'avibase-0000000C',
       sequence: 9,
       scientificName: 'Anas crecca',
       englishName: 'Green-winged Teal',
     },
     {
-      avibaseId: 'avibase-B',
+      avibaseId: 'avibase-0000000B',
       sequence: 20,
       order: 'Gaviiformes',
       family: 'Gaviidae',
@@ -98,7 +98,15 @@ export const wideList: NnkfFile = {
   ],
   species: [
     ...list.species,
-    { avibaseId: 'avibase-C', scientificName: 'Anas crecca', name: 'krikkand' },
-    { avibaseId: 'avibase-B', scientificName: 'Gavia immer', name: 'islom' },
+    {
+      avibaseId: 'avibase-0000000C',
+      scientificName: 'Anas crecca',
+      name: 'krikkand',
+    },
+    {
+      avibaseId: 'avibase-0000000B',
+      scientificName: 'Gavia immer',
+      name: 'islom',
+    },
   ],
 };

@@ -53,7 +53,7 @@ const ListSpecies = z
     avibaseId: z.string().nullable().openapi({
       description:
         'The Avibase ID: the key that stays the same across lists. On a list from before AviList it is BirdLife Norge’s link to today’s species, and null where there is none.',
-      example: 'avibase-A6F2F2F4',
+      example: 'avibase-B86C504C',
     }),
     scientificName: z.string().openapi({
       description: 'The scientific name as the list writes it.',
