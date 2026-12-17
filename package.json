@@ -14,19 +14,26 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "openapi": "tsx scripts/write-openapi.ts openapi.json",
-    "openapi:lint": "spectral lint openapi.json --fail-severity warn"
+    "openapi:lint": "spectral lint openapi.json --fail-severity warn",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:import": "tsx scripts/import-name-lists.ts"
   },
   "dependencies": {
     "@hono/zod-openapi": "^1.6.4",
+    "@neondatabase/serverless": "^1.2.2",
     "@scalar/hono-api-reference": "^0.12.31",
+    "drizzle-orm": "^0.45.4",
     "hono": "^5.0.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@eslint/js": "^10.0.1",
     "@hono/node-server": "^2.1.11",
     "@stoplight/spectral-cli": "^6.17.1",
     "@types/node": "^24.19.5",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-import-x": "^4.20.1",

@@ -38,8 +38,8 @@ export default [
     },
   },
   {
-    // Vercel and ESLint load these through their default export.
-    files: ['src/index.ts', 'eslint.config.js'],
+    // Vercel, ESLint and drizzle-kit load these through their default export.
+    files: ['src/index.ts', 'eslint.config.js', 'drizzle.config.ts'],
     rules: { 'import/no-default-export': 'off' },
   },
 ];

@@ -15,6 +15,9 @@ pnpm lint             # ESLint, without fixing
 pnpm format           # Prettier
 pnpm openapi          # writes openapi.json from the routes
 pnpm openapi:lint     # Spectral over openapi.json
+pnpm db:generate      # schema → a new migration in migrations/
+pnpm db:migrate       # apply migrations to DATABASE_URL (a live write)
+pnpm db:import <web>/apps/tools/data   # import name lists (a live write)
 ```
 
 ## The contract
@@ -68,8 +71,52 @@ errors already answer that way from `src/app.ts`.
 | `src/openapi.ts`           | The document's info, servers and tags                             |
 | `src/problem.ts`           | The `Problem` schema and `problem()`                              |
 | `src/routes/`              | One module per resource, each adding its routes to the app        |
+| `src/db/schema.ts`         | The tables, as Drizzle schema                                     |
+| `src/db/client.ts`         | The client type and the column casing every client uses           |
+| `migrations/`              | SQL from `db:generate`; triggers in a custom migration            |
+| `scripts/import*.ts`       | Imports the committee tool's name list files                      |
 | `scripts/write-openapi.ts` | Writes the document to a file for Spectral and the contract check |
 | `test/`                    | Vitest, calling the app with `app.request`                        |
+
+## The database
+
+The name lists live in a Neon project of their own in BirdLife Norge's
+organisation (ADR 0020 rule 7); `DATABASE_URL` names it, in `.env.local`
+locally and in Vercel for the deployment. The tables are Drizzle schema in
+`src/db/schema.ts`. A migration comes from `db:generate`; what the schema
+cannot express, such as a trigger, is a custom migration from
+`drizzle-kit generate --custom`. A person applies them with `db:migrate`.
+
+**The database is live.** `db:migrate` and `db:import` write to it; run them
+only when the person you work with agrees to that write. The import reads
+the committee tool's files in `birdlifenorge/web` (`apps/tools/data/`):
+AviList releases, the NNKF lists with a semantic version, and NNKF's lists
+from before AviList. A published list never changes, so the import skips a
+list the database has and never overwrites it.
+
+**What the model holds to:**
+
+- **A list is `versioned` or `earlier`.** A versioned list has a semantic
+  version, stored as three numbers so versions sort, and an AviList release.
+  An earlier list has an id such as `ioc-14.2` and a label; it has no
+  version. A check constraint keeps the two apart.
+- **A list's rows are what NNKF published.** Triggers
+  (`migrations/0001_immutable_lists.sql`) refuse an update, a delete and a
+  truncate on `name_lists`, `name_list_species` and `name_list_taxa`; a
+  correction is a new version. An upsert on them is refused too.
+- **An earlier list's links to Avibase IDs are ours, not NNKF's.** They live
+  in `earlier_species_links` with how each was made, and can be corrected.
+- **A species is in a list once**: unique on list and Avibase ID.
+- **A list is read from its own rows.** Every species row carries its place
+  in the list (`sequence`, from 1), its order and family, and AviList's
+  English name where the list has an AviList release; orders and families
+  carry their place and a family its order. A versioned list takes these from
+  its AviList release at import, an earlier list from its own file. A read
+  never joins the AviList tables, and listing a whole list, a family or an
+  order in sequence is one index range.
+
+Tests run on PGlite, an in-memory Postgres, with the same migrations: no
+server and no credentials.
 
 ## Rules
 
