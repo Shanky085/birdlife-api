@@ -50,6 +50,11 @@ answer's shape changes.
 it is deliberate: the contract check on its pull request fails, and it is
 merged knowing that. The README's status says so to readers.
 
+**A change to the contract is written in `CHANGELOG.md` in the same change**,
+under a new document version: the minor part goes up for a change a client
+can see, the patch part for a correction of the document's text. A change no
+client can see has no entry.
+
 **From `1.0.0`, `/v1` never breaks.** CI compares the document a pull request builds with the
 one `main` builds, and fails on a breaking change. A change that has to break a
 client is a new major version beside `/v1`.

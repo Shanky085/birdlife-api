@@ -5,7 +5,7 @@
 export const GUIDE = `
 BirdLife Norge's API: open data about birds, starting with the Norwegian names that Norsk navnekomité for fugl (NNKF) gives the world's birds.
 
-**Alpha.** Paths and answers change without notice until the API's own version, now 0.1.0, reaches 1.0.0. That version is apart from a name list's version: the names in a published name list, such as list \`1.0.0\`, never change.
+**Alpha.** Paths and answers change without notice until the API's own version, at the top of this page, reaches 1.0.0; the [changelog](https://github.com/birdlifenorge/api/blob/main/CHANGELOG.md) says what each version changed. That version is apart from a name list's version: the names in a published name list, such as list \`1.0.0\`, never change.
 
 ## Start here
 

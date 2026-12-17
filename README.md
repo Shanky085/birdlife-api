@@ -19,6 +19,8 @@ from then on `/v1` does not break.
 | Alpha  | below `1.0.0`    | Nothing: a path can change or go                    |
 | Stable | from `1.0.0`     | `/v1` never breaks; a year's notice before one ends |
 
+What changed between versions of the API is in [`CHANGELOG.md`](CHANGELOG.md).
+
 A name list's version is apart from this: NNKF's list `1.0.0` is the list's
 own version, and the names in a published list never change.
 
