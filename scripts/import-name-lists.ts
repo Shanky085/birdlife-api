@@ -3,7 +3,7 @@
  * an AviList release, the NNKF lists with a semantic version, and NNKF's lists
  * from before AviList.
  *
- *   pnpm db:import <birdlifenorge/web>/apps/tools/data
+ *   pnpm db:import <list files>
  *
  * A published list never changes: a list the database already has is skipped,
  * never overwritten.

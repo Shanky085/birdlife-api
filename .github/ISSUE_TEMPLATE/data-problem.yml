@@ -1,0 +1,29 @@
+name: Something is wrong in the data
+description: A misspelt name, a species linked to the wrong Avibase ID, or a species missing from a list.
+body:
+  - type: markdown
+    attributes:
+      value: A published name list never changes. A correction of a name is NNKF's to decide and comes as a new version of the list; BirdLife Norge passes your report on to the committee.
+  - type: input
+    id: list
+    attributes:
+      label: The list
+      description: The list's id, as `GET /v1/name-lists` gives it.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: taxon
+    attributes:
+      label: The species, family or order
+      description: Its scientific name, and for a species its Avibase ID if you have it.
+      placeholder: Gavia immer (avibase-7E022378)
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what it should be
+      description: Say where the right answer is from, if you can.
+    validations:
+      required: true

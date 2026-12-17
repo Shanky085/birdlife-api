@@ -1,0 +1,24 @@
+name: Something is wrong in the API
+description: An answer that is not what the documentation says, an error, or an unclear page in the reference.
+body:
+  - type: input
+    id: request
+    attributes:
+      label: The request
+      description: The full address you called, with its parameters.
+      placeholder: https://api.birdlife.no/v1/name-lists/current/species?family=Gaviidae
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What you got
+      description: The status and the answer, or the part of it that is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

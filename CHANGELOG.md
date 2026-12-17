@@ -6,7 +6,7 @@ and a version here is the version of the OpenAPI document
 (`/v1/openapi.json`, `info.version`).
 
 The API is in alpha below `1.0.0`: a version can break a client, and an entry
-under **Changed** or **Removed** says how. From `1.0.0`, `/v1` only grows.
+that does starts with **Breaking:** and says what the client has to change. From `1.0.0`, `/v1` only grows.
 
 This is the changelog of the API. What changed in a name list is in the API
 itself: `changelog` on a list, and `GET /v1/name-lists/{listId}/changes`.

@@ -1,8 +1,8 @@
 /**
  * The local server, on a Postgres in memory: no account and no credentials.
  *
- *   pnpm dev                                      # no name lists
- *   pnpm dev <birdlifenorge/web>/apps/tools/data  # with the committee tool's lists
+ *   pnpm dev               # no name lists
+ *   pnpm dev <list files>  # with the lists in a folder of the committee tool's files
  */
 import { serve } from '@hono/node-server';
 

@@ -1,0 +1,15 @@
+name: Something is missing
+description: A path, a field or a format you need.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you are trying to do
+      description: The use, more than the solution; what you are building and where the API stops you.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would solve it
+      description: A path, a parameter or a field, if you have one in mind.

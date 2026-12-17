@@ -7,13 +7,5 @@
   "useTabs": false,
   "arrowParens": "always",
   "bracketSpacing": true,
-  "endOfLine": "lf",
-  "overrides": [
-    {
-      "files": "*.svg",
-      "options": {
-        "semi": false
-      }
-    }
-  ]
+  "endOfLine": "lf"
 }

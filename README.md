@@ -8,6 +8,28 @@ The API for `api.birdlife.no`: open data about Norway's birds from BirdLife
 Norge, starting with the Norwegian names that Norsk navnekomité for fugl
 (NNKF) gives the world's birds.
 
+## Use it
+
+The reference page, with a guide to the first requests, is at
+[api.birdlife.no](https://api.birdlife.no). Reading needs no key:
+
+```bash
+curl https://api.birdlife.no/v1/species/avibase-B86C504C
+```
+
+```json
+{
+  "avibaseId": "avibase-B86C504C",
+  "listId": "1.0.0",
+  "scientificName": "Cygnus buccinator",
+  "norwegianName": "trompetsvane",
+  "englishName": "Trumpeter Swan"
+}
+```
+
+The answer is shortened here; it also has the species' order and family and
+its name in every list NNKF has published.
+
 ## Status
 
 **Alpha.** The API is being built. Its paths and answers
@@ -21,11 +43,8 @@ from then on `/v1` does not break.
 
 What changed between versions of the API is in [`CHANGELOG.md`](CHANGELOG.md).
 
-A name list's version is apart from this: NNKF's list `1.0.0` is the list's
-own version, and the names in a published list never change.
-
-The reference documentation is generated from the code. With `pnpm dev` it
-answers at the root, and the OpenAPI 3.1 document at `/v1/openapi.json`.
+A name list has its own version, which is not the API's: NNKF's list `1.0.0`
+is a list, and the names in a published list never change.
 
 ## Develop
 
@@ -37,9 +56,12 @@ pnpm install
 pnpm dev        # http://localhost:8787, on a database in memory
 ```
 
-`pnpm dev` needs no account and no credentials.
+`pnpm dev` needs no account and no credentials. The reference page answers at
+the root and the OpenAPI 3.1 document at `/v1/openapi.json`; both are
+generated from the code.
 
-Checks and how the API is built: [`AGENTS.md`](AGENTS.md).
+To report a problem, ask for something that is missing or send a fix, and for
+the checks and where the code is: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Licences and terms
 

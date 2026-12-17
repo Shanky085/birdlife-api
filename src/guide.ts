@@ -38,7 +38,7 @@ curl https://api.birdlife.no/v1/species/avibase-B86C504C
 
 \`names\` is shortened here; the answer has one entry for each list that has the species.
 
-There is no search by name yet. To find a species' Avibase ID, read it from a list, as below. The ID is written exactly as given: \`avibase-\` and eight digits or capital letters.
+There is no search by name yet. To find a species' Avibase ID, read it from a list, as below. The ID is written exactly as given: \`avibase-\` and eight hexadecimal digits, with capital letters.
 
 ### The species of a family
 
@@ -106,6 +106,10 @@ curl -L https://api.birdlife.no/v1/name-lists/current/changes
 \`\`\`json
 { "type": "about:blank", "title": "Not Found", "status": 404, "detail": "No name list has the id 9.9.9." }
 \`\`\`
+
+## Questions, problems and requests
+
+Something wrong in the API or in the data, or something you need that is not here: [open an issue](https://github.com/birdlifenorge/api/issues/new/choose) in English or Norwegian. The code is open, and [how to contribute](https://github.com/birdlifenorge/api/blob/main/CONTRIBUTING.md) says how to send a fix. A vulnerability is reported as the [security policy](https://github.com/birdlifenorge/api/blob/main/SECURITY.md) says, not in an issue.
 
 ## Licences
 

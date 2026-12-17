@@ -10,5 +10,4 @@ five working days, and we tell you when it is fixed.
 
 ## What is covered
 
-The code in this repository, and the API at `api.birdlife.no` from the day it
-is deployed.
+The code in this repository, and the API at `api.birdlife.no`.

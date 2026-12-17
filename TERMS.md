@@ -21,7 +21,7 @@ that keys each name, the scientific and English names, orders, families and
 the sequence of species are AviList's. The API serves a subset of AviList's
 fields. Anyone who shares them credits AviList as its licence asks:
 _AviList: The Global Avian Checklist © AviList Core Team_, with the release's
-DOI. Responses and downloads that carry AviList's fields carry that DOI.
+DOI. A name list says in `taxonomy` which release it follows and its DOI.
 
 **We ask for credit for the Norwegian names**, though CC0 does not require
 it: _Norwegian names: Norsk navnekomité for fugl (NNKF), BirdLife Norge_,
@@ -44,11 +44,10 @@ check for a newer version.
   the site it is served from identifies it.
 - Keep what you get. Each answer says in its `Cache-Control` header how long
   it holds; do not ask again before that.
-- To get a whole name list, download it in one request instead of asking
-  for one species at a time.
-- Each client has a rate limit. A client over it gets
-  `429 Too Many Requests` and can try again later. A client that does not say
-  who it is gets a lower limit, and is blocked if it causes load.
+- To get a whole name list, page through it with `limit=1000` instead of
+  asking for one species at a time.
+- BirdLife Norge may limit or block a client that causes load, and does so
+  first for a client that does not say who it is.
 - Tell us before building something that calls the API heavily.
 
 ## Changes
@@ -79,8 +78,8 @@ NNKF. Do not present your product as made, approved or endorsed by them.
 
 BirdLife Norge is the controller of the personal data the API handles. The
 API asks for no personal data. Our hosting provider logs each request,
-including the IP address, so we can run the service, apply rate limits and
-find errors. The logs are used for nothing else and are deleted within 30
+including the IP address, so we can run the service, limit a client that
+causes load and find errors. The logs are used for nothing else and are deleted within 30
 days. To ask about your data, contact BirdLife Norge through the contact
 details on [birdlife.no](https://birdlife.no).
 
