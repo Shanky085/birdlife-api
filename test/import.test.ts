@@ -359,6 +359,39 @@ describe('importNameLists', () => {
     await expect(db.delete(schema.nameLists)).rejects.toMatchObject(refused);
   });
 
+  it('refuses a row added to a published list', async () => {
+    await importNameLists(db, {
+      aviLists: [aviList],
+      lists: [list],
+      earlier: [earlier],
+    });
+
+    const refused = {
+      cause: { message: expect.stringMatching(/never changes/) },
+    };
+    for (const listId of ['1.0.0', 'ioc-14.1']) {
+      await expect(
+        db.insert(schema.nameListSpecies).values({
+          listId,
+          scientificName: 'Gavia immer',
+          name: 'islom',
+          sequence: 99,
+          order: 'Gaviiformes',
+          family: 'Gaviidae',
+        })
+      ).rejects.toMatchObject(refused);
+      await expect(
+        db.insert(schema.nameListTaxa).values({
+          listId,
+          rank: 'order',
+          scientificName: 'Gaviiformes',
+          name: 'Lomfugler',
+          sequence: 99,
+        })
+      ).rejects.toMatchObject(refused);
+    }
+  });
+
   it('refuses the same species twice in a list', async () => {
     const twice = {
       ...list,

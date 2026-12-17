@@ -10,10 +10,12 @@ The tables are Drizzle schema in `src/db/schema.ts`.
   version, stored as three numbers so versions sort, and an AviList release.
   An earlier list has an id such as `ioc-14.2` and a label; it has no
   version. A check constraint keeps the two apart.
-- **A list's rows are what NNKF published.** Triggers
-  (`migrations/0001_immutable_lists.sql`) refuse an update, a delete and a
-  truncate on `name_lists`, `name_list_species` and `name_list_taxa`; a
-  correction is a new version. An upsert on them is refused too.
+- **A list's rows are what NNKF published.** Triggers refuse an update, a
+  delete and a truncate on `name_lists`, `name_list_species` and
+  `name_list_taxa` (`migrations/0001_immutable_lists.sql`), and a row added
+  to a list outside the transaction that creates the list
+  (`migrations/0002_closed_lists.sql`). A correction is a new version. An
+  upsert on them is refused too.
 - **An earlier list's links to Avibase IDs are ours, not NNKF's.** They live
   in `earlier_species_links` with how each was made, and can be corrected.
 - **A species is in a list once**: unique on list and Avibase ID.
@@ -80,8 +82,9 @@ published list.
 The committee publishes from its tool: the tool sends the list to
 `POST /v1/name-lists`, first with `dryRun=true` to show what it changes, then
 without. `current` leads to the new list within five minutes. The API
-connects for this as a role of its own that may add name lists and nothing
-else (`PUBLISH_DATABASE_URL`), and takes the secret in `PUBLISH_TOKEN`.
+connects for this as a role of its own (`PUBLISH_DATABASE_URL`) that may
+read, and insert into `name_lists`, `name_list_species` and
+`name_list_taxa`, and nothing else; it takes the secret in `PUBLISH_TOKEN`.
 
 The AviList release a list follows has to be in the database first, and
 the lists from before AviList are not published this way. Both come in

@@ -15,6 +15,13 @@
       "when": 1797517015205,
       "tag": "0001_immutable_lists",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797534661922,
+      "tag": "0002_closed_lists",
+      "breakpoints": true
     }
   ]
 }

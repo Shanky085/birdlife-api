@@ -1,0 +1,618 @@
+{
+  "id": "4f71df51-55f0-4e20-8960-88b0c8487d62",
+  "prevId": "cabb0126-5042-4124-ad21-e1f8e9eb85b5",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.avilist_releases": {
+      "name": "avilist_releases",
+      "schema": "",
+      "columns": {
+        "version": {
+          "name": "version",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "citation": {
+          "name": "citation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "doi": {
+          "name": "doi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "license": {
+          "name": "license",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.avilist_species": {
+      "name": "avilist_species",
+      "schema": "",
+      "columns": {
+        "release": {
+          "name": "release",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "avibase_id": {
+          "name": "avibase_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sequence": {
+          "name": "sequence",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "order": {
+          "name": "order",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "family": {
+          "name": "family",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "family_english_name": {
+          "name": "family_english_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scientific_name": {
+          "name": "scientific_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "english_name": {
+          "name": "english_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "avilist_species_release_avilist_releases_version_fk": {
+          "name": "avilist_species_release_avilist_releases_version_fk",
+          "tableFrom": "avilist_species",
+          "columnsFrom": [
+            "release"
+          ],
+          "tableTo": "avilist_releases",
+          "columnsTo": [
+            "version"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "avilist_species_release_avibase_id_pk": {
+          "name": "avilist_species_release_avibase_id_pk",
+          "columns": [
+            "release",
+            "avibase_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "avilist_species_release_sequence_unique": {
+          "name": "avilist_species_release_sequence_unique",
+          "columns": [
+            "release",
+            "sequence"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.earlier_species_links": {
+      "name": "earlier_species_links",
+      "schema": "",
+      "columns": {
+        "list_id": {
+          "name": "list_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scientific_name": {
+          "name": "scientific_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "avibase_id": {
+          "name": "avibase_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "method": {
+          "name": "method",
+          "type": "link_method",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "earlier_species_links_avibase_id_index": {
+          "name": "earlier_species_links_avibase_id_index",
+          "columns": [
+            {
+              "expression": "avibase_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "earlier_species_links_species_fk": {
+          "name": "earlier_species_links_species_fk",
+          "tableFrom": "earlier_species_links",
+          "columnsFrom": [
+            "list_id",
+            "scientific_name"
+          ],
+          "tableTo": "name_list_species",
+          "columnsTo": [
+            "list_id",
+            "scientific_name"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "earlier_species_links_list_id_scientific_name_pk": {
+          "name": "earlier_species_links_list_id_scientific_name_pk",
+          "columns": [
+            "list_id",
+            "scientific_name"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.name_list_species": {
+      "name": "name_list_species",
+      "schema": "",
+      "columns": {
+        "list_id": {
+          "name": "list_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scientific_name": {
+          "name": "scientific_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sequence": {
+          "name": "sequence",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "order": {
+          "name": "order",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "family": {
+          "name": "family",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "english_name": {
+          "name": "english_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "avibase_id": {
+          "name": "avibase_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "name_list_species_avibase_id_index": {
+          "name": "name_list_species_avibase_id_index",
+          "columns": [
+            {
+              "expression": "avibase_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "name_list_species_list_id_family_sequence_index": {
+          "name": "name_list_species_list_id_family_sequence_index",
+          "columns": [
+            {
+              "expression": "list_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "family",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "sequence",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "name_list_species_list_id_order_sequence_index": {
+          "name": "name_list_species_list_id_order_sequence_index",
+          "columns": [
+            {
+              "expression": "list_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "sequence",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "name_list_species_list_id_name_lists_id_fk": {
+          "name": "name_list_species_list_id_name_lists_id_fk",
+          "tableFrom": "name_list_species",
+          "columnsFrom": [
+            "list_id"
+          ],
+          "tableTo": "name_lists",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "name_list_species_list_id_scientific_name_pk": {
+          "name": "name_list_species_list_id_scientific_name_pk",
+          "columns": [
+            "list_id",
+            "scientific_name"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "name_list_species_listId_avibaseId_unique": {
+          "name": "name_list_species_listId_avibaseId_unique",
+          "columns": [
+            "list_id",
+            "avibase_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "name_list_species_listId_sequence_unique": {
+          "name": "name_list_species_listId_sequence_unique",
+          "columns": [
+            "list_id",
+            "sequence"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.name_list_taxa": {
+      "name": "name_list_taxa",
+      "schema": "",
+      "columns": {
+        "list_id": {
+          "name": "list_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rank": {
+          "name": "rank",
+          "type": "taxon_rank",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scientific_name": {
+          "name": "scientific_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sequence": {
+          "name": "sequence",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "order": {
+          "name": "order",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "name_list_taxa_list_id_name_lists_id_fk": {
+          "name": "name_list_taxa_list_id_name_lists_id_fk",
+          "tableFrom": "name_list_taxa",
+          "columnsFrom": [
+            "list_id"
+          ],
+          "tableTo": "name_lists",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "name_list_taxa_list_id_rank_scientific_name_pk": {
+          "name": "name_list_taxa_list_id_rank_scientific_name_pk",
+          "columns": [
+            "list_id",
+            "rank",
+            "scientific_name"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "name_list_taxa_listId_rank_sequence_unique": {
+          "name": "name_list_taxa_listId_rank_sequence_unique",
+          "columns": [
+            "list_id",
+            "rank",
+            "sequence"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "name_list_taxa_order": {
+          "name": "name_list_taxa_order",
+          "value": "(\"name_list_taxa\".\"rank\" = 'family') = (\"name_list_taxa\".\"order\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.name_lists": {
+      "name": "name_lists",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "name_list_kind",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "major": {
+          "name": "major",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "minor": {
+          "name": "minor",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "patch": {
+          "name": "patch",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "avilist_version": {
+          "name": "avilist_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published_on": {
+          "name": "published_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "changelog": {
+          "name": "changelog",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "name_lists_avilist_version_avilist_releases_version_fk": {
+          "name": "name_lists_avilist_version_avilist_releases_version_fk",
+          "tableFrom": "name_lists",
+          "columnsFrom": [
+            "avilist_version"
+          ],
+          "tableTo": "avilist_releases",
+          "columnsTo": [
+            "version"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "name_lists_major_minor_patch_unique": {
+          "name": "name_lists_major_minor_patch_unique",
+          "columns": [
+            "major",
+            "minor",
+            "patch"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "name_lists_kind": {
+          "name": "name_lists_kind",
+          "value": "(\"name_lists\".\"kind\" = 'versioned'\n          and \"name_lists\".\"avilist_version\" is not null\n          and \"name_lists\".\"major\" is not null and \"name_lists\".\"minor\" is not null and \"name_lists\".\"patch\" is not null\n          and \"name_lists\".\"id\" = \"name_lists\".\"major\" || '.' || \"name_lists\".\"minor\" || '.' || \"name_lists\".\"patch\")\n        or (\"name_lists\".\"kind\" = 'earlier'\n          and \"name_lists\".\"avilist_version\" is null\n          and \"name_lists\".\"major\" is null and \"name_lists\".\"minor\" is null and \"name_lists\".\"patch\" is null)"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.link_method": {
+      "name": "link_method",
+      "schema": "public",
+      "values": [
+        "scientific-name",
+        "person"
+      ]
+    },
+    "public.name_list_kind": {
+      "name": "name_list_kind",
+      "schema": "public",
+      "values": [
+        "versioned",
+        "earlier"
+      ]
+    },
+    "public.taxon_rank": {
+      "name": "taxon_rank",
+      "schema": "public",
+      "values": [
+        "order",
+        "family"
+      ]
+    }
+  },
+  "schemas": {},
+  "views": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
