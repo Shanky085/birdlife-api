@@ -1,0 +1,103 @@
+/**
+ * The guide at the top of the reference page: the OpenAPI document's
+ * description, as Markdown. Its answers are the API's own, shortened.
+ */
+export const GUIDE = `
+BirdLife Norge's API: open data about birds, starting with the Norwegian names that Norsk navnekomité for fugl (NNKF) gives the world's birds.
+
+**Alpha.** Paths and answers change without notice until the API's own version, now 0.1.0, reaches 1.0.0. That version is apart from a name list's version: the names in a published name list, such as list \`1.0.0\`, never change.
+
+## Start here
+
+Every request is a plain \`GET\`. No key and no account.
+
+### The Norwegian name of a species
+
+A species is addressed by its Avibase ID. The answer has its name today and what every list has called it, oldest first.
+
+\`\`\`bash
+curl https://api.birdlife.no/v1/species/avibase-B86C504C
+\`\`\`
+
+\`\`\`json
+{
+  "avibaseId": "avibase-B86C504C",
+  "listId": "1.0.0",
+  "isCurrent": true,
+  "scientificName": "Cygnus buccinator",
+  "norwegianName": "trompetsvane",
+  "englishName": "Trumpeter Swan",
+  "order": "Anseriformes",
+  "family": "Anatidae",
+  "names": [
+    { "listId": "ioc-13.2", "listLabel": "IOC 13.2", "publishedOn": "2024-02-11", "scientificName": "Cygnus buccinator", "norwegianName": "trompetersvane", "note": null },
+    { "listId": "ioc-14.1", "listLabel": "IOC 14.1", "publishedOn": "2024-04-08", "scientificName": "Cygnus buccinator", "norwegianName": "trompetsvane", "note": null }
+  ]
+}
+\`\`\`
+
+\`names\` is shortened here; the answer has one entry for each list that has the species.
+
+There is no search by name yet. To find a species' Avibase ID, read it from a list, as below. The ID is written exactly as given: \`avibase-\` and eight digits or capital letters.
+
+### The species of a family
+
+\`current\` stands for the official list and redirects to it, so follow redirects (\`-L\`).
+
+\`\`\`bash
+curl -L "https://api.birdlife.no/v1/name-lists/current/species?family=Gaviidae"
+\`\`\`
+
+\`\`\`json
+{
+  "data": [
+    { "sequence": 1728, "avibaseId": "avibase-6C50988A", "scientificName": "Gavia stellata", "norwegianName": "smålom", "englishName": "Red-throated Loon", "order": "Gaviiformes", "family": "Gaviidae", "note": null },
+    { "sequence": 1729, "avibaseId": "avibase-7E022378", "scientificName": "Gavia immer", "norwegianName": "islom", "englishName": "Common Loon", "order": "Gaviiformes", "family": "Gaviidae", "note": null }
+  ],
+  "nextCursor": null
+}
+\`\`\`
+
+\`data\` is shortened here. \`order=Gaviiformes\` narrows to an order the same way. Both take the scientific name with its capital first letter; a family or order the list does not have gives an empty \`data\`.
+
+### A whole list, a page at a time
+
+A page holds 100 species, or up to 1000 with \`limit\`. While \`nextCursor\` is not null, pass it as \`cursor\` to get the next page. Pass it as it is given; do not build one.
+
+\`\`\`bash
+curl "https://api.birdlife.no/v1/name-lists/1.0.0/species?limit=1000"
+curl "https://api.birdlife.no/v1/name-lists/1.0.0/species?limit=1000&cursor=MTAwMA"
+\`\`\`
+
+### The orders and families of a list
+
+For a menu or a browser: each with how many species it holds, and its Norwegian name where the list gives one.
+
+\`\`\`bash
+curl https://api.birdlife.no/v1/name-lists/1.0.0/orders
+curl "https://api.birdlife.no/v1/name-lists/1.0.0/families?order=Gaviiformes"
+\`\`\`
+
+## How it fits together
+
+- **A name list** is one published edition of NNKF's Norwegian names. Its \`id\` is a semantic version such as \`1.0.0\`. Once published, its names never change; a correction is a new version. Name a version in the path and the names you get stay the same.
+- **\`current\`** is the official list: the newest version. Use it to follow NNKF as it publishes. \`GET /v1/name-lists\` lists every list and says which one is current.
+- **The Avibase ID** is the key that stays with a species when its scientific, English or Norwegian name changes. Store it, not a name.
+- **Lists from before AviList** are the lists NNKF published before it followed AviList, from \`2017\` to \`ioc-14.2\`, which followed version 14.2 of the IOC World Bird List. They have \`kind: "earlier"\` and key their species by scientific name. BirdLife Norge has linked most of their species to today's Avibase IDs, which is what gives a species its name history; a species without a link has \`avibaseId: null\`.
+- **Norwegian species names are written in lower case**, as in running Norwegian text.
+
+## Using the API
+
+- **Say who you are.** A script, an app or a server sends a \`User-Agent\` header with its name and a way to reach you: \`fugleappen/2.1 (kontakt@example.org)\`.
+- **Keep what you get.** Each answer says in its \`Cache-Control\` header how long it holds.
+- **Any website can call it** from the browser: answers carry \`Access-Control-Allow-Origin: *\`.
+- **An error is Problem Details** (RFC 9457), with the media type \`application/problem+json\`:
+
+\`\`\`json
+{ "type": "about:blank", "title": "Not Found", "status": 404, "detail": "No name list has the id 9.9.9." }
+\`\`\`
+
+## Licences
+
+The Norwegian names are in the public domain under CC0 1.0. In a list with a version, the Avibase IDs, scientific and English names, orders, families and sequence are AviList's, under CC BY 4.0; credit AviList when you share them. Such a list says in \`taxonomy\` which AviList release it follows and how to cite it. The full terms are linked at the top of this page.
+`.trim();

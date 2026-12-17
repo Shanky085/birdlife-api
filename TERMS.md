@@ -4,7 +4,7 @@ Version 1, 14 December 2026. These terms cover the API at `api.birdlife.no`
 and the data it serves. A new version of these terms applies from the date
 at its top. The code in this repository is under the [MIT licence](LICENSE).
 
-The API is in alpha and is not deployed. NNKF's name lists are the first
+The API is in alpha. NNKF's name lists are the first
 data it serves, and these terms are the rules they are served under.
 
 ## The data and its licences

@@ -27,7 +27,12 @@ pnpm db:import <web>/apps/tools/data   # import name lists (a live write)
 Every route is a `createRoute` from `@hono/zod-openapi`, with its parameters,
 responses and errors as Zod schemas; the same schemas validate the requests.
 The document answers at `/v1/openapi.json` and the reference page at `/`.
-Nothing about the API is documented by hand.
+No endpoint, parameter or field is documented by hand.
+
+**The guide above the reference is written by hand** (`src/guide.ts`): how to
+start, how lists, `current` and Avibase IDs fit together, and how to use the
+API. Its example answers are the API's own, shortened; change them when an
+answer's shape changes.
 
 **Every route carries:**
 
@@ -100,6 +105,7 @@ errors already answer that way from `src/app.ts`.
 | `scripts/serve.ts`         | The local server for `pnpm dev`, on a Postgres in memory               |
 | `scripts/memory-db.ts`     | That Postgres, with the migrations applied                             |
 | `src/openapi.ts`           | The document's info, servers and tags                                  |
+| `src/guide.ts`             | The guide at the top of the reference page, as Markdown                |
 | `src/problem.ts`           | The `Problem` schema and `problem()`                                   |
 | `src/routes/`              | One module per resource, each adding its routes to the app             |
 | `src/db/schema.ts`         | The tables, as Drizzle schema                                          |

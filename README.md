@@ -10,7 +10,7 @@ Norge, starting with the Norwegian names that Norsk navnekomité for fugl
 
 ## Status
 
-**Alpha.** The API is being built and is not deployed. Its paths and answers
+**Alpha.** The API is being built. Its paths and answers
 change without notice until the OpenAPI document's version reaches `1.0.0`;
 from then on `/v1` does not break.
 
