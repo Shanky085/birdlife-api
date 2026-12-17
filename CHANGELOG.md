@@ -1,23 +1,17 @@
 # Changelog
 
 What changes for a client of the API: its paths, parameters, answers and
-headers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and a version here is the version of the OpenAPI document
-(`/v1/openapi.json`, `info.version`).
+headers. A version here is the version of the OpenAPI document
+(`/v1/openapi.json`, `info.version`). Each entry is the subject of the change
+that made it, and a release writes them here
+([`docs/releasing.md`](docs/releasing.md)).
 
-The API is in alpha below `1.0.0`: a version can break a client, and an entry
-that does starts with **Breaking:** and says what the client has to change. From `1.0.0`, `/v1` only grows.
+The API is in alpha below `1.0.0`: a version can break a client, and says so
+under **Breaking changes**. From `1.0.0`, `/v1` only grows. An entry that
+starts with **internal** is about a path for BirdLife Norge's own tools.
 
 This is the changelog of the API. What changed in a name list is in the API
 itself: `changelog` on a list, and `GET /v1/name-lists/{listId}/changes`.
-
-## [Unreleased]
-
-### Added
-
-- **Internal:** `POST /v1/name-lists` publishes a new version of the name
-  list, with `dryRun=true` to see what it would
-  change. Nothing changes for clients of the open data.
 
 ## [0.2.0] - 2026-12-17
 
@@ -40,6 +34,5 @@ itself: `changelog` on a list, and `GET /v1/name-lists/{listId}/changes`.
 - The reference page at the root and the OpenAPI 3.1 document at
   `/v1/openapi.json`.
 
-[Unreleased]: https://github.com/birdlifenorge/api/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/birdlifenorge/api/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/birdlifenorge/api/releases/tag/v0.1.0

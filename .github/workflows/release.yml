@@ -1,0 +1,69 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+# One release at a time, and never cut short: a deploy that is cancelled
+# halfway leaves production unknown.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+        id: release
+
+  deploy:
+    name: Deploy
+    needs: release
+    if: needs.release.outputs.created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: read
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      API_URL: ${{ vars.API_URL }}
+      VERSION: ${{ needs.release.outputs.version }}
+      # The Vercel CLI the deployment is known to work with.
+      VERCEL_CLI: vercel@50.27.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Deploy the tagged commit to production
+        run: pnpm dlx "$VERCEL_CLI" deploy --prod --yes
+      - name: Ask the deployed API for its health and its version
+        id: check
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors \
+            "$API_URL/v1/health"
+          deployed=$(curl --fail --silent --show-error "$API_URL/v1/openapi.json" | jq -r .info.version)
+          echo "Deployed version: $deployed"
+          test "$deployed" = "$VERSION"
+      - name: Put the deployment before it back
+        if: failure() && steps.check.conclusion == 'failure'
+        run: pnpm dlx "$VERCEL_CLI" rollback --yes

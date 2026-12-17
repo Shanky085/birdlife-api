@@ -31,8 +31,8 @@ answer's shape changes.
 it is deliberate: the contract check on its pull request fails, and it is
 merged knowing that. The README's status says so to readers.
 
-**A change to the contract is written in `CHANGELOG.md` in the same change.**
-[`releasing.md`](releasing.md) says how the version moves.
+**A change to the contract reaches the changelog through its commit subject.**
+[`releasing.md`](releasing.md) says how, and how the version moves.
 
 **From `1.0.0`, `/v1` never breaks.** CI compares the document a pull request builds with the
 one `main` builds, and fails on a breaking change. A change that has to break a

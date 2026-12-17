@@ -20,7 +20,8 @@ file, write to no database, and never open a `.env*` file.
 1. **Correctness**: a wrong answer, a query that misses a null or a tie in
    its order, a path that answers differently from what its description says.
 2. **The contract**: every rule in `docs/api-design.md`; a breaking change
-   that is not marked; a client-visible change with no changelog entry.
+   that is not marked; a client-visible change whose subject is not a `feat` or a `fix`
+   in the client's words.
 3. **The database**: anything that could change a published list; a query
    that does not use an index on a whole list.
 4. **Untrue text**: a description, guide example or doc the code no longer

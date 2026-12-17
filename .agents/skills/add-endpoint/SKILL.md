@@ -26,8 +26,8 @@ first; this is the order of work.
 7. **Try it on real lists** when you have the list files:
    `pnpm dev <list files>` (`docs/database.md`).
 8. **Write it down**: a section in `src/guide.ts` when a newcomer needs it,
-   with the API's own answer as the example; an entry under `[Unreleased]` in
-   `CHANGELOG.md`; the rule in `docs/` if it sets a new one.
+   with the API's own answer as the example; a `feat` or `fix` subject
+   in the client's words, which becomes the changelog entry; the rule in `docs/` if it sets a new one.
 9. **Run every check** in `CONTRIBUTING.md`, then stop for review.
 
 A change that removes or renames something a client reads is breaking:

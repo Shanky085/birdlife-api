@@ -19,31 +19,48 @@ list's version.
 
 ## The changelog
 
-[`CHANGELOG.md`](../CHANGELOG.md) follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A change a client
-can see is written under `[Unreleased]` in the same change as the code, in
-the client's words: the path and what it answers, not how it is built.
+[`CHANGELOG.md`](../CHANGELOG.md) is written by the release, from the
+subjects of the changes since the release before. A change reaches `main` as
+one commit, whose subject follows
+[Conventional Commits](https://www.conventionalcommits.org/):
 
-An entry that can break a client starts with **Breaking:** and says what the
-client has to change.
+| Subject starts with | In the changelog under | Moves the version   |
+| ------------------- | ---------------------- | ------------------- |
+| `feat`              | Added                  | Minor               |
+| `fix`               | Fixed                  | Patch               |
+| `perf`              | Changed                | Patch               |
+| `feat!`, `fix!`     | Breaking changes       | Minor below `1.0.0` |
+| anything else       | Not in it              | Nothing             |
 
-An entry about an internal path starts with **Internal:**.
+So the subject of a `feat` or a `fix` is written for a client: the path and
+what it answers, not how it is built. A change no client can see is not a
+`feat`. A change to an internal path says so in its subject:
+`feat(name-list): internal: …`.
 
 ## A release
 
-1. Move the entries under `[Unreleased]` to a new heading,
-   `## [x.y.z] - YYYY-MM-DD`, set the same version in `src/openapi.ts`, and
-   add the version's link at the bottom of the changelog.
-2. Merge to `main` with every check passing.
-3. Deploy `main` to production from a clean checkout: `vercel deploy --prod`
-   in a checkout linked to the Vercel project.
-4. Check the deployment: `/v1/health`, the reference page, and the paths the
-   version changed.
-5. Take what the version delivered out of [`ROADMAP.md`](../ROADMAP.md), and
-   check that the rest of it is still the plan.
-6. Tag the deployed commit `vx.y.z`, push the tag, and publish a GitHub
-   release with the version's changelog entries, so those who watch the
-   repository are told.
+Nobody releases from their own machine.
+
+1. **A change comes as a pull request.** CI runs the checks and compares the
+   contract with `main`'s. It is merged as one commit, with the pull
+   request's title as the subject.
+2. **The release pull request collects it.** On every merge to `main`,
+   [release-please](https://github.com/googleapis/release-please) updates an
+   open pull request that holds the next version: the changelog entries, and
+   the version in `package.json` and `src/openapi.ts`. Nothing is deployed.
+3. **Before merging it,** take what the version delivers out of
+   [`ROADMAP.md`](../ROADMAP.md) in a pull request of its own, and check that
+   the rest of the roadmap is still the plan.
+4. **Merging the release pull request releases.** release-please tags the
+   commit `vx.y.z` and publishes the GitHub release, which tells those who
+   watch the repository.
+5. **The release deploys.** The same workflow
+   (`.github/workflows/release.yml`) deploys the tagged commit to production,
+   then asks the deployed API for its health and its version. If either is
+   wrong it puts the deployment before it back and fails.
+
+Publishing a name list is not a release of the API
+([`database.md`](database.md)).
 
 ## The deployment
 
