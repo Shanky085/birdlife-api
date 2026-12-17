@@ -62,7 +62,7 @@ name list is never retired (ADR 0020 rule 4 in `birdlifenorge/web`).
 published list is cached for an hour in a browser and a day in a shared
 cache: its names never change, but in alpha its shape can. An answer that
 changes when NNKF publishes a list, which lists there are, where `current`
-leads and a species across the lists, is cached for five minutes. `current` redirects to the list's own
+leads, a species across the lists and what changed in a list, is cached for five minutes. `current` redirects to the list's own
 path, so the long-lived answers are shared by both addresses.
 
 **Open data answers every origin**: `/v1/*` sends
@@ -71,7 +71,9 @@ path, so the long-lived answers are shared by both addresses.
 **A collection answers `{ data: [...] }`**, never a bare array, so a field
 can be added beside it. A collection that can be long is paged with a cursor:
 `limit` says how many, `nextCursor` in the answer is the next request's
-`cursor`, and null ends it. A client treats the cursor as opaque.
+`cursor`, and null ends it. A client treats the cursor as opaque. A list's
+changes are the exception: `/changes` answers whole, since a client applies
+every change or none.
 
 **A filter that matches nothing answers an empty collection**, not 404; 404
 is for a list that does not exist.
@@ -151,6 +153,10 @@ list the database has and never overwrites it.
   its AviList release at import, an earlier list from its own file. A read
   never joins the AviList tables, and listing a whole list, a family or an
   order in sequence is one index range.
+- **What changed in a list is worked out, never stored.** `/changes` compares
+  a versioned list with the versioned list just below it: species on Avibase
+  ID, orders and families on scientific name. `changelog` on a list is the
+  committee's own sentence and nothing reads it for the comparison.
 
 Tests and `pnpm dev` run on PGlite, a Postgres in memory, with the same
 migrations: no server and no credentials. `pnpm dev` takes the committee

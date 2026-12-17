@@ -7,6 +7,7 @@ import type { Db } from './db/client.js';
 import { OPENAPI_CONFIG, OPENAPI_PATH } from './openapi.js';
 import { problem, statusTitle } from './problem.js';
 import { addHealth } from './routes/health.js';
+import { addNameListChanges } from './routes/name-list-changes.js';
 import { addNameListSpecies } from './routes/name-list-species.js';
 import { addNameListTaxa } from './routes/name-list-taxa.js';
 import { addNameLists } from './routes/name-lists.js';
@@ -35,6 +36,7 @@ export function createApp(db: Db) {
   addNameLists(app, db);
   addNameListSpecies(app, db);
   addNameListTaxa(app, db);
+  addNameListChanges(app, db);
   addSpecies(app, db);
 
   app.doc31(OPENAPI_PATH, OPENAPI_CONFIG);

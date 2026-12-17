@@ -78,6 +78,16 @@ curl https://api.birdlife.no/v1/name-lists/1.0.0/orders
 curl "https://api.birdlife.no/v1/name-lists/1.0.0/families?order=Gaviiformes"
 \`\`\`
 
+### What changed in a list
+
+Every order, family and species that differs from the list with the version before. Each entry has \`before\` and \`after\`: how the two lists have it. One of them is null for something added or removed. Species are matched on Avibase ID, so a species with a new scientific name is one change, not a removal and an addition.
+
+\`\`\`bash
+curl -L https://api.birdlife.no/v1/name-lists/current/changes
+\`\`\`
+
+\`previousListId\` names the list it is compared with. The first list with a version and the lists from before AviList are compared with nothing, and answer with an empty \`data\`. The committee's own summary of a version is \`changelog\` on the list.
+
 ## How it fits together
 
 - **A name list** is one published edition of NNKF's Norwegian names. Its \`id\` is a semantic version such as \`1.0.0\`. Once published, its names never change; a correction is a new version. Name a version in the path and the names you get stay the same.

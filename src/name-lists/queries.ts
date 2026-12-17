@@ -170,3 +170,129 @@ export function findListTaxa(
     )
     .orderBy(asc(nameListTaxa.sequence));
 }
+
+/**
+ * The id of the versioned list a versioned list follows: the one with the
+ * highest version below its own. Undefined for the first versioned list and
+ * for a list from before AviList.
+ */
+export async function findListBefore(
+  db: Db,
+  listId: string
+): Promise<string | undefined> {
+  const [list] = await db
+    .select({
+      major: nameLists.major,
+      minor: nameLists.minor,
+      patch: nameLists.patch,
+    })
+    .from(nameLists)
+    .where(and(eq(nameLists.id, listId), eq(nameLists.kind, 'versioned')));
+  if (!list) return undefined;
+  const [before] = await db
+    .select({ id: nameLists.id })
+    .from(nameLists)
+    .where(
+      sql`(${nameLists.major}, ${nameLists.minor}, ${nameLists.patch}) < (${list.major}, ${list.minor}, ${list.patch})`
+    )
+    .orderBy(
+      desc(nameLists.major),
+      desc(nameLists.minor),
+      desc(nameLists.patch)
+    )
+    .limit(1);
+  return before?.id;
+}
+
+/**
+ * The species that differ between a versioned list and the versioned list
+ * before it, matched on Avibase ID and in list sequence: one side is null for
+ * a species only the other list has, and a removed species sits at its place
+ * in the list before.
+ */
+export async function findSpeciesChanges(
+  db: Db,
+  listId: string,
+  beforeId: string
+) {
+  const side = (id: string, name: string) =>
+    db
+      .select()
+      .from(nameListSpecies)
+      .where(eq(nameListSpecies.listId, id))
+      .as(name);
+  const after = side(listId, 'after');
+  const before = side(beforeId, 'before');
+  const fields = (list: typeof after) => ({
+    listId: list.listId,
+    avibaseId: list.avibaseId,
+    scientificName: list.scientificName,
+    name: list.name,
+    order: list.order,
+    family: list.family,
+  });
+  const rows = await db
+    .select({ before: fields(before), after: fields(after) })
+    .from(after)
+    .fullJoin(before, eq(before.avibaseId, after.avibaseId))
+    .where(
+      sql`(${before.scientificName}, ${before.name}, ${before.family}, ${before.order})
+        is distinct from (${after.scientificName}, ${after.name}, ${after.family}, ${after.order})`
+    )
+    .orderBy(
+      sql`coalesce(${after.sequence}, ${before.sequence})`,
+      // A removed row and a row still in the list can share a number.
+      sql`${after.sequence} is null desc`
+    );
+  return rows.map(presentSides);
+}
+
+/**
+ * The orders or families that differ between a list and the list before it,
+ * matched on scientific name and in list sequence: one side is null for a
+ * taxon only the other list has, and a removed taxon sits at its place in the
+ * list before.
+ */
+export async function findTaxonChanges(
+  db: Db,
+  listId: string,
+  beforeId: string,
+  rank: 'order' | 'family'
+) {
+  const side = (id: string, name: string) =>
+    db
+      .select()
+      .from(nameListTaxa)
+      .where(and(eq(nameListTaxa.listId, id), eq(nameListTaxa.rank, rank)))
+      .as(name);
+  const after = side(listId, 'after');
+  const before = side(beforeId, 'before');
+  const fields = (list: typeof after) => ({
+    listId: list.listId,
+    scientificName: list.scientificName,
+    name: list.name,
+    order: list.order,
+  });
+  const rows = await db
+    .select({ before: fields(before), after: fields(after) })
+    .from(after)
+    .fullJoin(before, eq(before.scientificName, after.scientificName))
+    .where(
+      sql`(${before.name}, ${before.order}) is distinct from (${after.name}, ${after.order})`
+    )
+    .orderBy(
+      sql`coalesce(${after.sequence}, ${before.sequence})`,
+      // A removed row and a row still in the list can share a number.
+      sql`${after.sequence} is null desc`
+    );
+  return rows.map(presentSides);
+}
+
+/** A full join's row with the side the join did not find as null: every row of a list has its list id. */
+function presentSides<Side extends { listId: string | null }>(row: {
+  before: Side | null;
+  after: Side | null;
+}) {
+  const present = (side: Side | null) => (side?.listId ? side : null);
+  return { before: present(row.before), after: present(row.after) };
+}
