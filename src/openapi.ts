@@ -27,6 +27,11 @@ export const OPENAPI_CONFIG = {
       description:
         'Bird species by Avibase ID, with their Norwegian names across the lists.',
     },
+    {
+      name: 'Internal',
+      description:
+        'For BirdLife Norge’s own tools, not for clients of the open data. These paths take a secret that is not given out, and can change without notice.',
+    },
   ],
 };
 

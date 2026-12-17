@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { z } from 'zod';
 
-/** `avilist-<version>.json` in the committee tool's data. */
+/** `avilist-<version>.json`: an AviList release. */
 export const AviListFile = z.object({
   version: z.string(),
   citation: z.string(),
@@ -71,7 +71,7 @@ export type AviListFile = z.infer<typeof AviListFile>;
 export type NnkfFile = z.infer<typeof NnkfFile>;
 export type EarlierFile = z.infer<typeof EarlierFile>;
 
-/** Every list in the committee tool's data folder, with the AviList releases the versioned lists name. */
+/** Every list in a folder of name list files, with the AviList releases the versioned lists name. */
 export function readNameListFiles(folder: string): {
   aviLists: AviListFile[];
   lists: NnkfFile[];

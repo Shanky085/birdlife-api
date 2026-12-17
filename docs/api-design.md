@@ -67,6 +67,22 @@ answers from the newest list that has it, with its name in every list. An ID
 the official list no longer has keeps answering, with `isCurrent: false`, so
 a link to a species never breaks when a list is published.
 
+**A path for BirdLife Norge's own tools is marked internal.** It has the tag
+`Internal`, takes a secret that is not given out, and is outside the promise
+that `/v1` never breaks: it changes in step with the tool that calls it. It
+is in the reference and the changelog like every other path, so nothing the
+API does is hidden; the mark says who it is for.
+
+**One path writes: `POST /v1/name-lists` publishes a name list.** It is for
+BirdLife Norge's publishing of NNKF's lists, and takes a secret as a bearer
+token; the secret
+is checked before the body is read, and without it the answer is 401. The
+list is checked against its AviList release and written in one transaction,
+or not at all: 409 for a version that is published, 422 for a list that
+cannot be published as it is. `dryRun=true` does the same and writes
+nothing, and one list is published at a time. No answer of this path is
+cached. Every other path only reads.
+
 **Fields say which name they hold**: `norwegianName`, `scientificName`,
 `englishName`, never a bare `name`.
 

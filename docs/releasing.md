@@ -27,6 +27,8 @@ the client's words: the path and what it answers, not how it is built.
 An entry that can break a client starts with **Breaking:** and says what the
 client has to change.
 
+An entry about an internal path starts with **Internal:**.
+
 ## A release
 
 1. Move the entries under `[Unreleased]` to a new heading,
@@ -43,7 +45,10 @@ client has to change.
 
 ## The deployment
 
-The API runs on Vercel as one function, and reads the database `DATABASE_URL`
-names. The Vercel project sets `ENABLE_EXPERIMENTAL_COREPACK=1`, so Vercel
+The API runs on Vercel as one function. It reads the database `DATABASE_URL`
+names, as a role that can only read; `PUBLISH_DATABASE_URL` and
+`PUBLISH_TOKEN` are for publishing a name list
+([`database.md`](database.md)). A deployment without all three does not
+start. The Vercel project sets `ENABLE_EXPERIMENTAL_COREPACK=1`, so Vercel
 runs the pnpm `packageManager` names instead of picking one from the
 lockfile. Vercel finds the app through the `hono` import in `src/index.ts`.

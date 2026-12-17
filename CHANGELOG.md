@@ -13,6 +13,12 @@ itself: `changelog` on a list, and `GET /v1/name-lists/{listId}/changes`.
 
 ## [Unreleased]
 
+### Added
+
+- **Internal:** `POST /v1/name-lists` publishes a new version of the name
+  list, with `dryRun=true` to see what it would
+  change. Nothing changes for clients of the open data.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

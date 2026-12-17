@@ -8,13 +8,20 @@ import { OPENAPI_CONFIG, OPENAPI_PATH } from './openapi.js';
 import { problem, statusTitle } from './problem.js';
 import { addHealth } from './routes/health.js';
 import { addNameListChanges } from './routes/name-list-changes.js';
+import {
+  addNameListPublish,
+  type Publisher,
+} from './routes/name-list-publish.js';
 import { addNameListSpecies } from './routes/name-list-species.js';
 import { addNameListTaxa } from './routes/name-list-taxa.js';
 import { addNameLists } from './routes/name-lists.js';
 import { addSpecies } from './routes/species.js';
 
-/** The API over a database: every route, its OpenAPI document and the reference page. */
-export function createApp(db: Db) {
+/**
+ * The API over a database: every route, its OpenAPI document and the
+ * reference page. Name lists can be published where a publisher is given.
+ */
+export function createApp(db: Db, publisher?: Publisher) {
   const app = new OpenAPIHono({
     defaultHook: (result, c) => {
       if (!result.success)
@@ -37,6 +44,7 @@ export function createApp(db: Db) {
   addNameListSpecies(app, db);
   addNameListTaxa(app, db);
   addNameListChanges(app, db);
+  addNameListPublish(app, publisher);
   addSpecies(app, db);
 
   app.doc31(OPENAPI_PATH, OPENAPI_CONFIG);

@@ -2,12 +2,8 @@ import { createRoute, type OpenAPIHono, z } from '@hono/zod-openapi';
 
 import { UNTIL_NEXT_LIST } from '../cache.js';
 import type { Db } from '../db/client.js';
-import {
-  findListBefore,
-  findSpeciesChanges,
-  findTaxonChanges,
-  hasNameList,
-} from '../name-lists/queries.js';
+import { findListChanges } from '../name-lists/changes.js';
+import { hasNameList } from '../name-lists/queries.js';
 import {
   badRequest,
   CURRENT,
@@ -44,7 +40,8 @@ const ChangeSide = z
     description: 'An order, a family or a species as one list has it.',
   });
 
-const ListChange = z
+/** One difference between a list and the list before it. */
+export const ListChange = z
   .object({
     rank: z.enum(['order', 'family', 'species']).openapi({
       description: 'What changed: an order, a family or a species.',
@@ -107,69 +104,16 @@ const getListChanges = createRoute({
   },
 });
 
-type Side = {
-  scientificName: string;
-  name: string | null;
-  order: string | null;
-  family?: string;
-};
-
-const toSide = (side: Side | null) =>
-  side && {
-    scientificName: side.scientificName,
-    norwegianName: side.name,
-    order: side.order,
-    family: side.family ?? null,
-  };
-
 /** `GET /v1/name-lists/{listId}/changes`. */
 export function addNameListChanges(app: OpenAPIHono, db: Db) {
   app.openapi(getListChanges, async (c) => {
     const { listId } = c.req.valid('param');
     if (listId === CURRENT) return redirectToCurrent(c, db);
-    const [exists, previousListId] = await Promise.all([
+    const [exists, changes] = await Promise.all([
       hasNameList(db, listId),
-      findListBefore(db, listId),
+      findListChanges(db, listId),
     ]);
     if (!exists) return listNotFound(c, listId);
-
-    const [orders, families, species] = previousListId
-      ? await Promise.all([
-          findTaxonChanges(db, listId, previousListId, 'order'),
-          findTaxonChanges(db, listId, previousListId, 'family'),
-          findSpeciesChanges(db, listId, previousListId),
-        ])
-      : [[], [], []];
-    const changes = (
-      rank: 'order' | 'family' | 'species',
-      rows: {
-        before: (Side & { avibaseId?: string | null }) | null;
-        after: (Side & { avibaseId?: string | null }) | null;
-      }[]
-    ) =>
-      rows.map(({ before, after }) => ({
-        rank,
-        change: !before
-          ? ('added' as const)
-          : !after
-            ? ('removed' as const)
-            : ('changed' as const),
-        avibaseId: (after ?? before)?.avibaseId ?? null,
-        before: toSide(before),
-        after: toSide(after),
-      }));
-
-    return c.json(
-      {
-        previousListId: previousListId ?? null,
-        data: [
-          ...changes('order', orders),
-          ...changes('family', families),
-          ...changes('species', species),
-        ],
-      },
-      200,
-      { 'Cache-Control': UNTIL_NEXT_LIST }
-    );
+    return c.json(changes, 200, { 'Cache-Control': UNTIL_NEXT_LIST });
   });
 }

@@ -42,6 +42,7 @@ describe('the API', () => {
     ).toEqual([
       'getHealth',
       'getNameLists',
+      'publishNameList',
       'getNameList',
       'getNameListSpecies',
       'getNameListOrders',

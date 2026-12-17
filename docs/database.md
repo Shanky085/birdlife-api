@@ -74,14 +74,21 @@ and never overwrites it.
 
 ### Publishing a name list
 
-A list is published by importing it, and that cannot be undone: the database
-refuses every change to a published list.
+Publishing a list cannot be undone: the database refuses every change to a
+published list.
 
-1. The committee tool writes the list as `nnkf-<version>.json`.
-2. `pnpm dev <list files>` serves it locally. Read the list and its
-   `/changes` there: the changelog and every name are final once imported.
-3. `pnpm db:import <list files>` writes it to the database. The import skips
-   the lists already there, and `current` leads to the new list within five
-   minutes.
+The committee publishes from its tool: the tool sends the list to
+`POST /v1/name-lists`, first with `dryRun=true` to show what it changes, then
+without. `current` leads to the new list within five minutes. The API
+connects for this as a role of its own that may add name lists and nothing
+else (`PUBLISH_DATABASE_URL`), and takes the secret in `PUBLISH_TOKEN`.
+
+The AviList release a list follows has to be in the database first, and
+the lists from before AviList are not published this way. Both come in
+through the import:
+
+1. `pnpm dev <list files>` serves the files locally. Read the lists there:
+   every name is final once imported.
+2. `pnpm db:import <list files>` writes what the database lacks.
 
 A mistake in a published list is corrected with a new version of the list.

@@ -1,5 +1,5 @@
 /**
- * Imports the committee tool's name list files into the name lists database:
+ * Imports name list files into the name lists database:
  * an AviList release, the NNKF lists with a semantic version, and NNKF's lists
  * from before AviList.
  *
@@ -18,7 +18,7 @@ import { importNameLists } from './import.js';
 import { readNameListFiles } from './name-list-files.js';
 
 const [folder] = process.argv.slice(2);
-if (!folder) throw new Error('Pass the committee tool’s data folder.');
+if (!folder) throw new Error('Pass the folder of name list files.');
 const files = readNameListFiles(folder);
 
 const url = databaseUrl();
