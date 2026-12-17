@@ -55,7 +55,7 @@ jobs:
         with:
           node-version: 24
       - name: Deploy the tagged commit to production
-        run: pnpm dlx "$VERCEL_CLI" deploy --prod --yes
+        run: pnpm dlx "$VERCEL_CLI" deploy --prod --yes --token "$VERCEL_TOKEN"
       - name: Ask the deployed API for its health and its version
         id: check
         run: |
@@ -66,4 +66,4 @@ jobs:
           test "$deployed" = "$VERSION"
       - name: Put the deployment before it back
         if: failure() && steps.check.conclusion == 'failure'
-        run: pnpm dlx "$VERCEL_CLI" rollback --yes
+        run: pnpm dlx "$VERCEL_CLI" rollback --yes --token "$VERCEL_TOKEN"
