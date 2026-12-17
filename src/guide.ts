@@ -114,4 +114,6 @@ What is planned is in the [roadmap](https://github.com/birdlifenorge/api/blob/ma
 ## Licences
 
 The Norwegian names are in the public domain under CC0 1.0. In a list with a version, the Avibase IDs, scientific and English names, orders, families and sequence are AviList's, under CC BY 4.0; credit AviList when you share them. Such a list says in \`taxonomy\` which AviList release it follows and how to cite it. The full terms are linked at the top of this page.
+
+The names are the work of Norsk navnekomité for fugl (NNKF), BirdLife Norge's committee for the Norwegian names of birds. CC0 does not require it, but where you show the names, please credit them: *Norwegian names: Norsk navnekomité for fugl (NNKF), BirdLife Norge*, with the list's version.
 `.trim();

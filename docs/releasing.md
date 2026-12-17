@@ -48,7 +48,13 @@ Nobody releases from their own machine.
    [release-please](https://github.com/googleapis/release-please) updates an
    open pull request that holds the next version: the changelog entries, and
    the version in `package.json` and `src/openapi.ts`. Nothing is deployed.
-3. **Before merging it,** take what the version delivers out of
+3. **Before merging it,** read its changelog lines: make each true and in
+   a client's words, mark an internal path with **internal**, take out a line
+   no client can see, and add "thanks @name" to a line an outside contributor
+   made. The contributors list is kept by a bot
+   ([`CONTRIBUTING.md`](../CONTRIBUTING.md)); check that whoever reported or
+   suggested what this version delivers is in it. Edit its description the same way: it becomes the release notes.
+   Take what the version delivers out of
    [`ROADMAP.md`](../ROADMAP.md) in a pull request of its own, and check that
    the rest of the roadmap is still the plan.
 4. **Merging the release pull request releases.** release-please tags the

@@ -64,6 +64,30 @@ generated from the code.
 To report a problem, ask for something that is missing or send a fix, and for
 the checks and where the code is: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+## Contributors
+
+Everyone who has made the API better, with code, docs, reports or ideas
+([emoji key](https://allcontributors.org/docs/en/emoji-key)):
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/ninnivictoria"><img src="https://avatars.githubusercontent.com/u/25737281?v=4&size=80" width="80px" height="80px" alt="ninnivictoria"/><br /><sub><b>ninnivictoria</b></sub></a><br /><a href="https://github.com/birdlifenorge/api/commits?author=ninnivictoria" title="Code">💻</a> <a href="https://github.com/birdlifenorge/api/commits?author=ninnivictoria" title="Documentation">📖</a> <a href="#infra-ninnivictoria" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="#maintenance-ninnivictoria" title="Maintenance">🚧</a> <a href="#projectManagement-ninnivictoria" title="Project Management">📆</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+The Norwegian names are the work of Norsk navnekomité for fugl (NNKF), and
+the taxonomy is AviList's ([`TERMS.md`](TERMS.md)).
+
 ## Licences and terms
 
 The code is under the [MIT licence](LICENSE). NNKF's Norwegian names are

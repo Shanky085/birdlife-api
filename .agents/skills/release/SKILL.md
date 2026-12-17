@@ -11,7 +11,11 @@ release-please's pull request; nobody deploys or tags by hand.
 
 - **Read the release pull request** before it is merged: the version, and
   that every entry is true and in a client's words. A wrong entry is fixed by
-  editing the pull request's changelog, not by a new commit subject.
+  editing the pull request's changelog, not by a new commit subject. A line
+  an outside contributor made thanks them by their GitHub name. The
+  all-contributors bot adds pull request authors to the README; someone who
+  reported or suggested what the version delivers is added with a comment on
+  their issue: `@all-contributors please add @name for bug` (or `ideas`).
 - **Check `ROADMAP.md`** against what the version delivers.
 - **Merging releases and deploys to production.** That reaches other people:
   the person you work with merges it, not you.

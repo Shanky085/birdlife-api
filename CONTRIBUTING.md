@@ -36,6 +36,30 @@ pnpm dev        # http://localhost:8787, on a database in memory
 
 No account and no credentials are needed.
 
+### The pull request
+
+- **Its title is the commit.** A pull request is merged as one commit, with
+  its title as the subject, and a `feat` or a `fix` becomes a line in the
+  changelog. So the title follows Conventional Commits and is written for
+  someone who uses the API: `feat(name-list): filter a list's species by
+order`. A check on the pull request says when it does not.
+- **The description** says what changes and why, and how you checked it.
+  The template asks for it.
+- **CI runs** once a maintainer has approved it for a first-time
+  contributor.
+
+### How contributors are credited
+
+- **In the release.** The changelog line of your change thanks you by your
+  GitHub name.
+- **In the README.** Everyone who contributes, with code, docs, a report
+  that led to a fix, or an idea that was built, is in the contributors list.
+  When your first pull request is merged, the
+  [all-contributors bot](https://allcontributors.org/) adds you. For a
+  report or an idea, a maintainer asks it to; anyone can, with a comment on
+  the issue: `@all-contributors please add @name for bug` (or `ideas`). Say
+  so if you are missed.
+
 ## Checks
 
 CI runs these on every pull request and on `main`, and they pass before a

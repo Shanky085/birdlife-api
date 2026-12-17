@@ -1,0 +1,40 @@
+name: Credit contributors
+
+# Runs on the merge, with the base repository's workflow and no checkout: it
+# reads the pull request through the API and runs none of its code.
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  credit:
+    name: Ask the all-contributors bot to credit the author
+    if: github.event.pull_request.merged && github.event.pull_request.user.type == 'User'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.pull_request.number }}
+      AUTHOR: ${{ github.event.pull_request.user.login }}
+    steps:
+      - name: Comment for a contributor the list does not have
+        run: |
+          listed=$(gh api "repos/$REPO/contents/.all-contributorsrc" --jq .content \
+            | base64 -d | jq --arg login "$AUTHOR" '[.contributors[].login | ascii_downcase] | index($login | ascii_downcase)')
+          if [ "$listed" != "null" ]; then
+            echo "$AUTHOR is in the list already."
+            exit 0
+          fi
+          files=$(gh pr view "$NUMBER" -R "$REPO" --json files --jq '.files[].path')
+          types=()
+          grep -qE '^(src|scripts|test|migrations)/' <<<"$files" && types+=(code)
+          grep -qE '(^docs/|\.md$)' <<<"$files" && types+=(doc)
+          grep -qE '^\.github/' <<<"$files" && types+=(infra)
+          [ ${#types[@]} -eq 0 ] && types+=(code)
+          gh pr comment "$NUMBER" -R "$REPO" --body "@all-contributors please add @$AUTHOR for $(IFS=,; echo "${types[*]}" | sed 's/,/, /g')"
