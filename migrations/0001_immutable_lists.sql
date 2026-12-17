@@ -1,5 +1,5 @@
--- A published list never changes (ADR 0004 in birdlifenorge/web): its rows can
--- be added, never changed or removed. A correction is a new version.
+-- A published list never changes: its rows can be added, never changed or
+-- removed. A correction is a new version.
 CREATE FUNCTION refuse_change_to_published_list() RETURNS trigger AS $$
 BEGIN
   RAISE EXCEPTION 'A published name list never changes: % on % is refused', TG_OP, TG_TABLE_NAME
