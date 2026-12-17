@@ -13,6 +13,14 @@ starts with **internal** is about a path for BirdLife Norge's own tools.
 This is the changelog of the API. What changed in a name list is in the API
 itself: `changelog` on a list, and `GET /v1/name-lists/{listId}/changes`.
 
+## [0.3.0](https://github.com/birdlifenorge/api/compare/v0.2.0...v0.3.0) (2026-12-17)
+
+
+### Added
+
+* **name-list:** publish a name list through POST /v1/name-lists ([203a51e](https://github.com/birdlifenorge/api/commit/203a51e36166418d933629ee3588e6d91cce86b4))
+* **name-list:** refuse a row added to a published list ([d5bd6dc](https://github.com/birdlifenorge/api/commit/d5bd6dcd5853c218da8ae859c4ea4e7078af5da4))
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

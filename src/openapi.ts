@@ -6,7 +6,7 @@ export const OPENAPI_CONFIG = {
   info: {
     title: 'BirdLife Norge API',
     // Below 1.0.0 the API is in alpha and `/v1` can still change.
-    version: '0.2.0', // x-release-please-version
+    version: '0.3.0', // x-release-please-version
     description: GUIDE,
     termsOfService: 'https://github.com/birdlifenorge/api/blob/main/TERMS.md',
     contact: {
