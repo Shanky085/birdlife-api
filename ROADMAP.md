@@ -20,6 +20,8 @@ requests shape this list.
 
 - **The name list for AviList 2026.** NNKF's next list, with what changed
   from the list before it.
+- **Bird of the Year.** Every species BirdLife Norge has named «Årets fugl»,
+  by year, each with its Avibase ID and so its names.
 
 ## Later
 
