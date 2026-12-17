@@ -1,0 +1,40 @@
+extends: [[spectral:oas, recommended]]
+rules:
+  operation-description: error
+  operation-operationId: error
+  operation-tags: error
+  operation-summary:
+    description: Every operation has a summary.
+    given: $.paths[*][get,put,post,delete,patch,head,options]
+    severity: error
+    then:
+      field: summary
+      function: truthy
+  property-description:
+    description: Every property of a schema has a description.
+    given: $..properties[*]
+    severity: error
+    then:
+      field: description
+      function: truthy
+  property-example:
+    description: Every scalar property of a schema has an example.
+    given: $..properties[?(@.type && @.type != 'object' && @.type != 'array')]
+    severity: error
+    then:
+      field: example
+      function: defined
+  parameter-description:
+    description: Every parameter has a description.
+    given: $.paths[*][*].parameters[*]
+    severity: error
+    then:
+      field: description
+      function: truthy
+  parameter-example:
+    description: Every parameter has an example.
+    given: $.paths[*][*].parameters[*].schema
+    severity: error
+    then:
+      field: example
+      function: defined

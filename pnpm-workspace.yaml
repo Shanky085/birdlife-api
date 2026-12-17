@@ -1,0 +1,4 @@
+allowBuilds:
+  esbuild: false
+  # Install telemetry from Spectral's dependencies.
+  '@scarf/scarf': false
