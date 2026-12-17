@@ -38,10 +38,17 @@ check for a newer version.
 ## Using the API
 
 - Reading needs no key and no account.
-- Each client has a rate limit. A client over it gets
-  `429 Too Many Requests` and can try again later.
+- Say who you are. A script, an app or a server sends a `User-Agent` header
+  with the name of what calls the API and a way to reach you:
+  `fugleappen/2.1 (kontakt@example.org)`. A web page cannot set that header;
+  the site it is served from identifies it.
+- Keep what you get. Each answer says in its `Cache-Control` header how long
+  it holds; do not ask again before that.
 - To get a whole name list, download it in one request instead of asking
   for one species at a time.
+- Each client has a rate limit. A client over it gets
+  `429 Too Many Requests` and can try again later. A client that does not say
+  who it is gets a lower limit, and is blocked if it causes load.
 - Tell us before building something that calls the API heavily.
 
 ## Changes
