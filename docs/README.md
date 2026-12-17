@@ -3,14 +3,15 @@
 For those who change the API. Those who use it read the reference page at the
 API's root, which is generated from the code.
 
-| Page                                       | Holds                                                    |
-| ------------------------------------------ | -------------------------------------------------------- |
-| [`api-design.md`](api-design.md)           | The contract and the rules every path follows            |
-| [`database.md`](database.md)               | The tables, migrations, and how a name list is published |
-| [`releasing.md`](releasing.md)             | Versions, the changelog, and how the API is deployed     |
-| [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | Reporting, sending a fix, running it locally, the checks |
-| [`../CHANGELOG.md`](../CHANGELOG.md)       | What each version of the API changed                     |
-| [`../ROADMAP.md`](../ROADMAP.md)           | What is planned, without dates                           |
+| Page                                       | Holds                                                           |
+| ------------------------------------------ | --------------------------------------------------------------- |
+| [`api-design.md`](api-design.md)           | The contract and the rules every path follows                   |
+| [`database.md`](database.md)               | The tables, migrations, and how a name list is published        |
+| [`releasing.md`](releasing.md)             | Versions, the changelog, and how the API is deployed            |
+| [`hosting.md`](hosting.md)                 | Where it runs, what is tied to a host, and what moving it takes |
+| [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | Reporting, sending a fix, running it locally, the checks        |
+| [`../CHANGELOG.md`](../CHANGELOG.md)       | What each version of the API changed                            |
+| [`../ROADMAP.md`](../ROADMAP.md)           | What is planned, without dates                                  |
 
 A page states what is, with no history. A rule lives in one page; the others
 link to it.
