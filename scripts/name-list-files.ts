@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { z } from 'zod';
 
 /** `avilist-<version>.json` in the committee tool's data. */
@@ -67,3 +70,23 @@ export const EarlierFile = z.object({
 export type AviListFile = z.infer<typeof AviListFile>;
 export type NnkfFile = z.infer<typeof NnkfFile>;
 export type EarlierFile = z.infer<typeof EarlierFile>;
+
+/** Every list in the committee tool's data folder, with the AviList releases the versioned lists name. */
+export function readNameListFiles(folder: string): {
+  aviLists: AviListFile[];
+  lists: NnkfFile[];
+  earlier: EarlierFile[];
+} {
+  const read = (file: string): unknown =>
+    JSON.parse(readFileSync(join(folder, file), 'utf8'));
+  const lists = readdirSync(folder)
+    .filter((file) => /^nnkf-\d+\.\d+\.\d+\.json$/.test(file))
+    .map((file) => NnkfFile.parse(read(file)));
+  const aviLists = [...new Set(lists.map((list) => list.aviListVersion))].map(
+    (version) => AviListFile.parse(read(`avilist-${version}.json`))
+  );
+  const earlier = readdirSync(join(folder, 'history'))
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => EarlierFile.parse(read(join('history', file))));
+  return { aviLists, lists, earlier };
+}

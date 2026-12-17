@@ -14,7 +14,14 @@ export const OPENAPI_CONFIG = {
     },
   },
   servers: [{ url: 'https://api.birdlife.no', description: 'Production' }],
-  tags: [{ name: 'Health', description: 'Whether the API answers.' }],
+  tags: [
+    { name: 'Health', description: 'Whether the API answers.' },
+    {
+      name: 'Name lists',
+      description:
+        'The lists of Norwegian bird names that Norsk navnekomité for fugl (NNKF) has published.',
+    },
+  ],
 };
 
 /** Where the OpenAPI document answers. */

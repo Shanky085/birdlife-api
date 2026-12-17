@@ -32,8 +32,10 @@ locally).
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:8787
+pnpm dev        # http://localhost:8787, on a database in memory
 ```
+
+`pnpm dev` needs no account and no credentials.
 
 Checks and how the API is built: [`AGENTS.md`](AGENTS.md).
 

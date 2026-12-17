@@ -1,82 +1,15 @@
-import { PGlite } from '@electric-sql/pglite';
 import { eq } from 'drizzle-orm';
-import { drizzle } from 'drizzle-orm/pglite';
-import { migrate } from 'drizzle-orm/pglite/migrator';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { importNameLists } from '../scripts/import.js';
-import type {
-  AviListFile,
-  EarlierFile,
-  NnkfFile,
-} from '../scripts/name-list-files.js';
-import { CASING } from '../src/db/client.js';
+import { memoryDb } from '../scripts/memory-db.js';
 import * as schema from '../src/db/schema.js';
-
-const aviList: AviListFile = {
-  version: 'v2025',
-  citation:
-    'AviList Core Team. 2025. AviList: The Global Avian Checklist, v2025.',
-  doi: 'https://doi.org/10.2173/avilist.v2025',
-  license: 'CC BY 4.0',
-  species: [
-    {
-      avibaseId: 'avibase-A',
-      sequence: 4,
-      order: 'Anseriformes',
-      family: 'Anatidae',
-      familyEnglishName: 'Ducks, Geese, and Waterfowl',
-      scientificName: 'Cygnus buccinator',
-      englishName: 'Trumpeter Swan',
-    },
-  ],
-};
-
-const list: NnkfFile = {
-  version: '1.0.0',
-  aviListVersion: 'v2025',
-  orders: [{ scientificName: 'Anseriformes', name: 'Andefugler' }],
-  families: [{ scientificName: 'Anatidae', name: 'Andefamilien' }],
-  species: [
-    {
-      avibaseId: 'avibase-A',
-      scientificName: 'Cygnus buccinator',
-      name: 'trompetsvane',
-    },
-  ],
-};
-
-const earlier: EarlierFile = {
-  label: 'IOC 14.1',
-  publishedOn: '2024-04-08',
-  source: 'NNKF14-1komplett20240408.xlsx',
-  orders: [{ scientificName: 'Anseriformes', name: 'Andefugler' }],
-  families: [{ scientificName: 'Anatidae', order: 'Anseriformes' }],
-  species: [
-    {
-      scientificName: 'Cygnus buccinator',
-      name: 'trompetersvane',
-      family: 'Anatidae',
-      avibaseId: 'avibase-A',
-    },
-    {
-      scientificName: 'Anas carolinensis',
-      name: 'amerikakrikkand',
-      family: 'Anatidae',
-    },
-  ],
-};
-
-async function freshDb() {
-  const db = drizzle({ client: new PGlite(), schema, casing: CASING });
-  await migrate(db, { migrationsFolder: 'migrations' });
-  return db;
-}
+import { aviList, earlier, list } from './fixtures.js';
 
 describe('importNameLists', () => {
-  let db: Awaited<ReturnType<typeof freshDb>>;
+  let db: Awaited<ReturnType<typeof memoryDb>>;
   beforeEach(async () => {
-    db = await freshDb();
+    db = await memoryDb();
   });
 
   it('writes the release, the lists and their names', async () => {

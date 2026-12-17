@@ -8,7 +8,8 @@ website, with the rest of its decisions; the rules they set for this
 repository are restated here.
 
 ```bash
-pnpm dev              # http://localhost:8787, reference page at /
+pnpm dev              # http://localhost:8787, reference page at /; no name lists
+pnpm dev <web>/apps/tools/data   # the same, with the committee tool's lists
 pnpm test             # Vitest
 pnpm check-types      # tsc
 pnpm lint             # ESLint, without fixing
@@ -52,6 +53,19 @@ or field is not breaking. A retired major version answers with `Deprecation`
 and `Sunset` headers for at least 12 months before it stops, and a published
 name list is never retired (ADR 0020 rule 4 in `birdlifenorge/web`).
 
+**Answers say how long they hold** (`src/cache.ts`). An answer from one
+published list is cached for an hour in a browser and a day in a shared
+cache: its names never change, but in alpha its shape can. An answer that
+changes when NNKF publishes a list, which lists there are and where `current`
+leads, is cached for five minutes. `current` redirects to the list's own
+path, so the long-lived answers are shared by both addresses.
+
+**Open data answers every origin**: `/v1/*` sends
+`Access-Control-Allow-Origin: *` for `GET` and `HEAD`.
+
+**A collection answers `{ data: [...] }`**, never a bare array, so a field
+can be added beside it.
+
 **Paths are English**, plural nouns, with the major version first:
 `/v1/name-lists/{version}/species/{avibaseId}`. This is the API's exception to
 `birdlifenorge/web`'s rule that URL segments are Norwegian; the data stays
@@ -63,20 +77,23 @@ errors already answer that way from `src/app.ts`.
 
 ## Code
 
-| Path                       | Holds                                                             |
-| -------------------------- | ----------------------------------------------------------------- |
-| `src/app.ts`               | The app: every route, the document, the reference page, errors    |
-| `src/index.ts`             | The default export Vercel serves                                  |
-| `src/serve.ts`             | The local server for `pnpm dev`                                   |
-| `src/openapi.ts`           | The document's info, servers and tags                             |
-| `src/problem.ts`           | The `Problem` schema and `problem()`                              |
-| `src/routes/`              | One module per resource, each adding its routes to the app        |
-| `src/db/schema.ts`         | The tables, as Drizzle schema                                     |
-| `src/db/client.ts`         | The client type and the column casing every client uses           |
-| `migrations/`              | SQL from `db:generate`; triggers in a custom migration            |
-| `scripts/import*.ts`       | Imports the committee tool's name list files                      |
-| `scripts/write-openapi.ts` | Writes the document to a file for Spectral and the contract check |
-| `test/`                    | Vitest, calling the app with `app.request`                        |
+| Path                       | Holds                                                                  |
+| -------------------------- | ---------------------------------------------------------------------- |
+| `src/app.ts`               | `createApp(db)`: every route, the document, the reference page, errors |
+| `src/index.ts`             | The default export Vercel serves, on the database `DATABASE_URL` names |
+| `src/cache.ts`             | The `Cache-Control` values the routes answer with                      |
+| `src/name-lists/`          | The queries the name list routes read with                             |
+| `scripts/serve.ts`         | The local server for `pnpm dev`, on a Postgres in memory               |
+| `scripts/memory-db.ts`     | That Postgres, with the migrations applied                             |
+| `src/openapi.ts`           | The document's info, servers and tags                                  |
+| `src/problem.ts`           | The `Problem` schema and `problem()`                                   |
+| `src/routes/`              | One module per resource, each adding its routes to the app             |
+| `src/db/schema.ts`         | The tables, as Drizzle schema                                          |
+| `src/db/client.ts`         | The client type and the column casing every client uses                |
+| `migrations/`              | SQL from `db:generate`; triggers in a custom migration                 |
+| `scripts/import*.ts`       | Imports the committee tool's name list files                           |
+| `scripts/write-openapi.ts` | Writes the document to a file for Spectral and the contract check      |
+| `test/`                    | Vitest, calling the app with `app.request`                             |
 
 ## The database
 
@@ -115,8 +132,9 @@ list the database has and never overwrites it.
   never joins the AviList tables, and listing a whole list, a family or an
   order in sequence is one index range.
 
-Tests run on PGlite, an in-memory Postgres, with the same migrations: no
-server and no credentials.
+Tests and `pnpm dev` run on PGlite, a Postgres in memory, with the same
+migrations: no server and no credentials. `pnpm dev` takes the committee
+tool's data folder and imports its lists at every start.
 
 ## Rules
 

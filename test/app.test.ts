@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { app } from '../src/app.js';
+import { memoryDb } from '../scripts/memory-db.js';
+import { createApp } from '../src/app.js';
 import { OPENAPI_PATH } from '../src/openapi.js';
+
+const app = createApp(await memoryDb());
 
 describe('the API', () => {
   it('answers ok on its health check', async () => {
@@ -32,7 +35,11 @@ describe('the API', () => {
     };
 
     expect(document.openapi).toBe('3.1.0');
-    expect(document.paths['/v1/health']?.get?.operationId).toBe('getHealth');
+    expect(
+      Object.values(document.paths)
+        .flatMap((path) => Object.values(path))
+        .map((operation) => operation.operationId)
+    ).toEqual(['getHealth', 'getNameLists', 'getNameList']);
   });
 
   it('serves the reference page at the root', async () => {
