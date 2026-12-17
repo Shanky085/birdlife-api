@@ -109,7 +109,7 @@ curl -L https://api.birdlife.no/v1/name-lists/current/changes
 
 ## Questions, problems and requests
 
-Something wrong in the API or in the data, or something you need that is not here: [open an issue](https://github.com/birdlifenorge/api/issues/new/choose) in English or Norwegian. The code is open, and [how to contribute](https://github.com/birdlifenorge/api/blob/main/CONTRIBUTING.md) says how to send a fix. A vulnerability is reported as the [security policy](https://github.com/birdlifenorge/api/blob/main/SECURITY.md) says, not in an issue.
+What is planned is in the [roadmap](https://github.com/birdlifenorge/api/blob/main/ROADMAP.md). Something wrong in the API or in the data, or something you need that is not here: [open an issue](https://github.com/birdlifenorge/api/issues/new/choose) in English or Norwegian. The code is open, and [how to contribute](https://github.com/birdlifenorge/api/blob/main/CONTRIBUTING.md) says how to send a fix. A vulnerability is reported as the [security policy](https://github.com/birdlifenorge/api/blob/main/SECURITY.md) says, not in an issue.
 
 ## Licences
 

@@ -10,6 +10,7 @@ API's root, which is generated from the code.
 | [`releasing.md`](releasing.md)             | Versions, the changelog, and how the API is deployed     |
 | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | Reporting, sending a fix, running it locally, the checks |
 | [`../CHANGELOG.md`](../CHANGELOG.md)       | What each version of the API changed                     |
+| [`../ROADMAP.md`](../ROADMAP.md)           | What is planned, without dates                           |
 
 A page states what is, with no history. A rule lives in one page; the others
 link to it.

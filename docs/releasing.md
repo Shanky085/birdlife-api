@@ -39,7 +39,9 @@ An entry about an internal path starts with **Internal:**.
    in a checkout linked to the Vercel project.
 4. Check the deployment: `/v1/health`, the reference page, and the paths the
    version changed.
-5. Tag the deployed commit `vx.y.z`, push the tag, and publish a GitHub
+5. Take what the version delivered out of [`ROADMAP.md`](../ROADMAP.md), and
+   check that the rest of it is still the plan.
+6. Tag the deployed commit `vx.y.z`, push the tag, and publish a GitHub
    release with the version's changelog entries, so those who watch the
    repository are told.
 
