@@ -3,20 +3,19 @@ import { createRoute, type OpenAPIHono, z } from '@hono/zod-openapi';
 import { PUBLISHED_LIST, UNTIL_NEXT_LIST } from '../cache.js';
 import type { Db } from '../db/client.js';
 import {
-  findCurrentListId,
   findNameList,
   findNameLists,
   type NameListRow,
 } from '../name-lists/queries.js';
 import {
-  Problem,
-  problem,
-  PROBLEM_MEDIA_TYPE,
-  statusTitle,
-} from '../problem.js';
-
-/** The list id that stands for the official list. */
-const CURRENT = 'current';
+  badRequest,
+  CURRENT,
+  ListId,
+  listNotFound,
+  notFound,
+  redirectToCurrent,
+  toCurrent,
+} from './name-list-path.js';
 
 const Taxonomy = z
   .object({
@@ -105,47 +104,6 @@ const NameLists = z
   })
   .openapi('NameLists', { description: 'The lists NNKF has published.' });
 
-const ListId = z
-  .string()
-  .regex(/^[a-z0-9][a-z0-9.-]*$/)
-  .openapi({
-    param: { name: 'listId', in: 'path' },
-    description:
-      'A list’s `id`, or `current` for the official list, which redirects to that list.',
-    example: '1.0.0',
-  });
-
-const badRequest = {
-  description: 'The list id is not written as an id is.',
-  content: {
-    [PROBLEM_MEDIA_TYPE]: {
-      schema: Problem,
-      example: {
-        type: 'about:blank',
-        title: 'Bad Request',
-        status: 400,
-        detail:
-          'listId: Invalid string: must match pattern /^[a-z0-9][a-z0-9.-]*$/',
-      },
-    },
-  },
-};
-
-const notFound = {
-  description: 'No list has that id.',
-  content: {
-    [PROBLEM_MEDIA_TYPE]: {
-      schema: Problem,
-      example: {
-        type: 'about:blank',
-        title: 'Not Found',
-        status: 404,
-        detail: 'No name list has the id 9.9.9.',
-      },
-    },
-  },
-};
-
 const getNameLists = createRoute({
   method: 'get',
   path: '/v1/name-lists',
@@ -176,15 +134,7 @@ const getNameList = createRoute({
       description: 'The list.',
       content: { 'application/json': { schema: NameList } },
     },
-    307: {
-      description: 'For `current`: where the official list is.',
-      headers: {
-        Location: {
-          description: 'The path of the official list.',
-          schema: { type: 'string', example: '/v1/name-lists/1.0.0' },
-        },
-      },
-    },
+    307: toCurrent(),
     400: badRequest,
     404: notFound,
   },
@@ -221,28 +171,9 @@ export function addNameLists(app: OpenAPIHono, db: Db) {
 
   app.openapi(getNameList, async (c) => {
     const { listId } = c.req.valid('param');
-    if (listId === CURRENT) {
-      const current = await findCurrentListId(db);
-      if (!current) {
-        return problem(
-          c,
-          404,
-          statusTitle(404),
-          'No name list with a version is published.'
-        );
-      }
-      c.header('Cache-Control', UNTIL_NEXT_LIST);
-      return c.redirect(`/v1/name-lists/${current}`, 307);
-    }
+    if (listId === CURRENT) return redirectToCurrent(c, db);
     const list = await findNameList(db, listId);
-    if (!list) {
-      return problem(
-        c,
-        404,
-        statusTitle(404),
-        `No name list has the id ${listId}.`
-      );
-    }
+    if (!list) return listNotFound(c, listId);
     return c.json(toNameList(list), 200, { 'Cache-Control': PUBLISHED_LIST });
   });
 }

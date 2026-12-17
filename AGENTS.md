@@ -64,10 +64,18 @@ path, so the long-lived answers are shared by both addresses.
 `Access-Control-Allow-Origin: *` for `GET` and `HEAD`.
 
 **A collection answers `{ data: [...] }`**, never a bare array, so a field
-can be added beside it.
+can be added beside it. A collection that can be long is paged with a cursor:
+`limit` says how many, `nextCursor` in the answer is the next request's
+`cursor`, and null ends it. A client treats the cursor as opaque.
+
+**A filter that matches nothing answers an empty collection**, not 404; 404
+is for a list that does not exist.
+
+**Fields say which name they hold**: `norwegianName`, `scientificName`,
+`englishName`, never a bare `name`.
 
 **Paths are English**, plural nouns, with the major version first:
-`/v1/name-lists/{version}/species/{avibaseId}`. This is the API's exception to
+`/v1/name-lists/{listId}/species`. This is the API's exception to
 `birdlifenorge/web`'s rule that URL segments are Norwegian; the data stays
 Norwegian.
 

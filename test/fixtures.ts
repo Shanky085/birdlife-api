@@ -60,3 +60,45 @@ export const earlier: EarlierFile = {
     },
   ],
 };
+
+/** An AviList release with two orders: two ducks, then a loon. */
+export const wideAviList: AviListFile = {
+  ...aviList,
+  species: [
+    ...aviList.species,
+    {
+      ...aviList.species[0]!,
+      avibaseId: 'avibase-C',
+      sequence: 9,
+      scientificName: 'Anas crecca',
+      englishName: 'Green-winged Teal',
+    },
+    {
+      avibaseId: 'avibase-B',
+      sequence: 20,
+      order: 'Gaviiformes',
+      family: 'Gaviidae',
+      familyEnglishName: 'Loons',
+      scientificName: 'Gavia immer',
+      englishName: 'Common Loon',
+    },
+  ],
+};
+
+/** A versioned list that names all three species of `wideAviList`. */
+export const wideList: NnkfFile = {
+  ...list,
+  orders: [
+    ...list.orders,
+    { scientificName: 'Gaviiformes', name: 'Lomfugler' },
+  ],
+  families: [
+    ...list.families,
+    { scientificName: 'Gaviidae', name: 'Lomfamilien' },
+  ],
+  species: [
+    ...list.species,
+    { avibaseId: 'avibase-C', scientificName: 'Anas crecca', name: 'krikkand' },
+    { avibaseId: 'avibase-B', scientificName: 'Gavia immer', name: 'islom' },
+  ],
+};

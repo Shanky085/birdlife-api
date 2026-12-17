@@ -39,7 +39,14 @@ describe('the API', () => {
       Object.values(document.paths)
         .flatMap((path) => Object.values(path))
         .map((operation) => operation.operationId)
-    ).toEqual(['getHealth', 'getNameLists', 'getNameList']);
+    ).toEqual([
+      'getHealth',
+      'getNameLists',
+      'getNameList',
+      'getNameListSpecies',
+      'getNameListOrders',
+      'getNameListFamilies',
+    ]);
   });
 
   it('serves the reference page at the root', async () => {
