@@ -25,7 +25,9 @@ The tables are Drizzle schema in `src/db/schema.ts`.
   carry their place and a family its order. A versioned list takes these from
   its AviList release at import, an earlier list from its own file. A read
   never joins the AviList tables, and listing a whole list, a family or an
-  order in sequence is one index range.
+  order in sequence is one index range. A lookup by scientific name
+  (`/species?scientificName=`) is a primary-key lookup on
+  `(listId, scientificName)`.
 - **What changed in a list is worked out, never stored.** `/changes` compares
   a versioned list with the versioned list just below it: species on Avibase
   ID, orders and families on scientific name. `changelog` on a list is the
