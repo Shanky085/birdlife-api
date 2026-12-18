@@ -69,6 +69,17 @@ curl "https://api.birdlife.no/v1/name-lists/1.0.0/species?limit=1000"
 curl "https://api.birdlife.no/v1/name-lists/1.0.0/species?limit=1000&cursor=MTAwMA"
 \`\`\`
 
+### A whole list in one file
+
+For a spreadsheet or an import: every species of a list as CSV or JSON. The file is named after the list, such as \`nnkf-1.0.0-navneliste.csv\`. A published list's names never change.
+
+\`\`\`bash
+curl -LOJ "https://api.birdlife.no/v1/name-lists/current/download?format=csv"
+curl -LOJ "https://api.birdlife.no/v1/name-lists/1.0.0/download?format=json"
+\`\`\`
+
+The CSV is UTF-8, with a heading row and one species per row; an empty field is a null. So that a copy passed on still says where it is from, every row also carries the publisher, the licence of the names, the credit for them, and for a list with a version AviList's licence and citation. The JSON has the list as \`list\`, then \`publisher\`, \`credit\` and every species in \`data\`.
+
 ### The orders and families of a list
 
 For a menu or a browser: each with how many species it holds, and its Norwegian name where the list gives one.

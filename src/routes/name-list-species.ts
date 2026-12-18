@@ -43,7 +43,8 @@ const taxonFilter = (name: 'order' | 'family', example: string) =>
       example,
     });
 
-const ListSpecies = z
+/** A species in a name list, with its Norwegian name there. */
+export const ListSpecies = z
   .object({
     sequence: z.number().int().openapi({
       description:

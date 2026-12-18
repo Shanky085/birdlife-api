@@ -46,7 +46,8 @@ const Taxonomy = z
       'The checklist a name list follows: the source of its Avibase IDs, scientific and English names, orders, families and sequence.',
   });
 
-const NameList = z
+/** A published name list, as the API describes it. */
+export const NameList = z
   .object({
     id: z.string().openapi({
       description:
@@ -140,7 +141,8 @@ const getNameList = createRoute({
   },
 });
 
-function toNameList(row: NameListRow): z.infer<typeof NameList> {
+/** A list as the API describes it, from its row. */
+export function toNameList(row: NameListRow): z.infer<typeof NameList> {
   const { release, ...list } = row;
   return {
     ...list,

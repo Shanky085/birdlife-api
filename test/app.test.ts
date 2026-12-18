@@ -45,6 +45,7 @@ describe('the API', () => {
       'publishNameList',
       'getNameList',
       'getNameListSpecies',
+      'downloadNameList',
       'getNameListOrders',
       'getNameListFamilies',
       'getNameListChanges',

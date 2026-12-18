@@ -13,8 +13,6 @@ requests shape this list.
   address.
 - **Find a species by name.** Search the Norwegian, scientific and English
   names, to get from a name to an Avibase ID.
-- **A whole list in one file.** Download a name list as CSV or JSON, for a
-  spreadsheet or an import.
 
 ## Next
 

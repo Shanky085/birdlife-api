@@ -55,9 +55,9 @@ path, so the long-lived answers are shared by both addresses.
 **A collection answers `{ data: [...] }`**, never a bare array, so a field
 can be added beside it. A collection that can be long is paged with a cursor:
 `limit` says how many, `nextCursor` in the answer is the next request's
-`cursor`, and null ends it. A client treats the cursor as opaque. A list's
-changes are the exception: `/changes` answers whole, since a client applies
-every change or none.
+`cursor`, and null ends it. A client treats the cursor as opaque. Two answers are the exception and come whole: a list's `/changes`, since a
+client applies every change or none, and `/download`, which is the whole list
+as one file.
 
 **A filter that matches nothing answers an empty collection**, not 404; 404
 is for a list that does not exist.

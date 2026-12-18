@@ -8,6 +8,7 @@ import { OPENAPI_CONFIG, OPENAPI_PATH } from './openapi.js';
 import { problem, statusTitle } from './problem.js';
 import { addHealth } from './routes/health.js';
 import { addNameListChanges } from './routes/name-list-changes.js';
+import { addNameListDownload } from './routes/name-list-download.js';
 import {
   addNameListPublish,
   type Publisher,
@@ -42,6 +43,7 @@ export function createApp(db: Db, publisher?: Publisher) {
   addHealth(app);
   addNameLists(app, db);
   addNameListSpecies(app, db);
+  addNameListDownload(app, db);
   addNameListTaxa(app, db);
   addNameListChanges(app, db);
   addNameListPublish(app, publisher);
