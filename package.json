@@ -1,6 +1,6 @@
 {
   "name": "@birdlifenorge/api",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "BirdLife Norge's API: open data about Norway's birds, starting with NNKF's Norwegian names for the world's birds.",
   "license": "MIT",
   "homepage": "https://api.birdlife.no",
