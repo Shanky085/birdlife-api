@@ -3,7 +3,9 @@
   "projectOwner": "birdlifenorge",
   "repoType": "github",
   "repoHost": "https://github.com",
-  "files": ["README.md"],
+  "files": [
+    "README.md"
+  ],
   "imageSize": 80,
   "commit": false,
   "commitType": "docs",
@@ -22,6 +24,15 @@
         "infra",
         "maintenance",
         "projectManagement"
+      ]
+    },
+    {
+      "login": "Song-d-s",
+      "name": "Dansaem Song",
+      "avatar_url": "https://avatars.githubusercontent.com/u/110221789?v=4",
+      "profile": "https://github.com/Song-d-s",
+      "contributions": [
+        "doc"
       ]
     }
   ]
