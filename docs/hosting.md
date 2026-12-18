@@ -19,6 +19,10 @@ header how long it holds ([`api-design.md`](api-design.md)), and the CDN
 serves it from its cache until then. The database sleeps when nothing asks
 it, so the first uncached request after a quiet spell takes a few seconds.
 
+Vercel caps a function's response body at 4.5 MB. The largest answer the
+API gives is a whole name list as CSV, at about 3.3 MB today, and it grows
+with every species or column added.
+
 ## How much one client can ask
 
 A Vercel Firewall rule on the project limits `GET` and `HEAD` on `/v1/` to
