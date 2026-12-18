@@ -77,6 +77,7 @@ Everyone who has made the API better, with code, docs, reports or ideas
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/ninnivictoria"><img src="https://avatars.githubusercontent.com/u/25737281?v=4&size=80" width="80px" height="80px" alt="ninnivictoria"/><br /><sub><b>ninnivictoria</b></sub></a><br /><a href="https://github.com/birdlifenorge/api/commits?author=ninnivictoria" title="Code">💻</a> <a href="https://github.com/birdlifenorge/api/commits?author=ninnivictoria" title="Documentation">📖</a> <a href="#infra-ninnivictoria" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="#maintenance-ninnivictoria" title="Maintenance">🚧</a> <a href="#projectManagement-ninnivictoria" title="Project Management">📆</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Song-d-s"><img src="https://avatars.githubusercontent.com/u/110221789?v=4&size=80" width="80px" height="80px" alt="Dansaem Song"/><br /><sub><b>Dansaem Song</b></sub></a><br /><a href="https://github.com/birdlifenorge/api/commits?author=Song-d-s" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/akshaytheflash"><img src="https://avatars.githubusercontent.com/u/218779263?v=4&size=80" width="80px" height="80px" alt="Akshay Rajhans"/><br /><sub><b>Akshay Rajhans</b></sub></a><br /><a href="https://github.com/birdlifenorge/api/commits?author=akshaytheflash" title="Documentation">📖</a></td>
     </tr>
   </tbody>
 </table>
