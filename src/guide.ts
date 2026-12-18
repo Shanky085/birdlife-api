@@ -130,7 +130,7 @@ curl -L https://api.birdlife.no/v1/name-lists/current/changes
 
 - **Say who you are.** A script, an app or a server sends a \`User-Agent\` header with its name and a way to reach you: \`fugleappen/2.1 (kontakt@example.org)\`.
 - **Keep what you get.** Each answer says in its \`Cache-Control\` header how long it holds.
-- **Stay under 120 requests a minute** from one IP address; publishing is not counted. Over it, the answer is 429 Too Many Requests, from the host and in plain text, not as Problem Details. Wait up to a minute and try again. A whole list takes 12 requests with \`limit=1000\`, far below the limit.
+- **Stay under 120 requests a minute** from one IP address; publishing is not counted. Over it, the answer is 429 Too Many Requests, from the host and in plain text, not as Problem Details. Wait up to a minute and try again. For bulk use, download the whole list in one request: \`GET /v1/name-lists/{listId}/download?format=csv\` or \`GET /v1/name-lists/{listId}/download?format=json\`.
 - **Any website can call it** from the browser: answers carry \`Access-Control-Allow-Origin: *\`.
 - **An error is Problem Details** (RFC 9457), with the media type \`application/problem+json\`:
 

@@ -28,9 +28,10 @@ not counted. Over the limit Vercel answers 429 in plain text, without
 region, so a client spread over several regions gets somewhat more.
 
 The limit keeps one client from using up the month's function calls and
-database time for everyone; bulk use pages through a list with
-`limit=1000`. The rule lives in the project's Firewall settings, not in the
-code, and the guide states the number.
+database time for everyone. For bulk use, download a whole list in one
+request as CSV or JSON through `/v1/name-lists/{listId}/download`. The rule
+lives in the project's Firewall settings, not in the code, and the guide
+states the number.
 
 ## What the deployment needs
 
