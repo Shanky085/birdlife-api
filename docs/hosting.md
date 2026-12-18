@@ -19,6 +19,19 @@ header how long it holds ([`api-design.md`](api-design.md)), and the CDN
 serves it from its cache until then. The database sleeps when nothing asks
 it, so the first uncached request after a quiet spell takes a few seconds.
 
+## How much one client can ask
+
+A Vercel Firewall rule on the project limits `GET` and `HEAD` on `/v1/` to
+120 requests per 60 seconds per IP address, in a fixed window. Publishing is
+not counted. Over the limit Vercel answers 429 in plain text, without
+`Retry-After`, and the request never reaches the function. Vercel counts per
+region, so a client spread over several regions gets somewhat more.
+
+The limit keeps one client from using up the month's function calls and
+database time for everyone; bulk use pages through a list with
+`limit=1000`. The rule lives in the project's Firewall settings, not in the
+code, and the guide states the number.
+
 ## What the deployment needs
 
 | Variable                       | Holds                                                                   |
@@ -49,8 +62,8 @@ neither host.
 
 **The API to another host:** write that host's entry in place of
 `src/index.ts`, around the same `createApp`, set the variables there, and
-point `api.birdlife.no` at it. No path, answer or header changes for a
-client. Check what the new host caches: the `Cache-Control` headers are
+point `api.birdlife.no` at it, and set up the limit on requests there. No
+path, answer or header changes for a client. Check what the new host caches: the `Cache-Control` headers are
 standard, but the hour-and-a-day split between browsers and shared caches
 relies on the CDN honouring `s-maxage`.
 
