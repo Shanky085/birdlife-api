@@ -1,5 +1,6 @@
 name: Something is missing
 description: A path, a field or a format you need.
+labels: [request]
 body:
   - type: textarea
     id: need

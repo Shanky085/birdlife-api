@@ -1,5 +1,6 @@
 name: Something is wrong in the API
 description: An answer that is not what the documentation says, an error, or an unclear page in the reference.
+labels: [bug]
 body:
   - type: input
     id: request

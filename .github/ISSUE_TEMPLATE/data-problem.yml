@@ -1,5 +1,6 @@
 name: Something is wrong in the data
 description: A misspelt name, a species linked to the wrong Avibase ID, or a species missing from a list.
+labels: [data]
 body:
   - type: markdown
     attributes:
