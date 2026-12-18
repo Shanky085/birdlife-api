@@ -9,8 +9,6 @@ requests shape this list.
 
 ## Now
 
-- **The address `api.birdlife.no`.** The API is deployed and waits for its
-  address.
 - **Find a species by name.** Search the Norwegian, scientific and English
   names, to get from a name to an Avibase ID.
 
