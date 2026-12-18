@@ -87,13 +87,20 @@ export async function hasNameList(db: Db, id: string): Promise<boolean> {
 
 /**
  * A page of a list's species in the list's sequence, after the species at
- * `after`, in one family or order when given. Reads one row more than `limit`
- * asks for, which says whether a page follows.
+ * `after`, in one family or order, or with one scientific name, when given.
+ * Reads one row more than `limit` asks for, which says whether a page
+ * follows.
  */
 export function findListSpecies(
   db: Db,
   listId: string,
-  page: { after: number; limit: number; family?: string; order?: string }
+  page: {
+    after: number;
+    limit: number;
+    family?: string;
+    order?: string;
+    scientificName?: string;
+  }
 ) {
   return db
     .select({
@@ -122,7 +129,10 @@ export function findListSpecies(
         eq(nameListSpecies.listId, listId),
         gt(nameListSpecies.sequence, page.after),
         page.family ? eq(nameListSpecies.family, page.family) : undefined,
-        page.order ? eq(nameListSpecies.order, page.order) : undefined
+        page.order ? eq(nameListSpecies.order, page.order) : undefined,
+        page.scientificName
+          ? eq(nameListSpecies.scientificName, page.scientificName)
+          : undefined
       )
     )
     .orderBy(asc(nameListSpecies.sequence))

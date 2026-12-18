@@ -31,6 +31,18 @@ function fromCursor(cursor: string): number | undefined {
   return /^\d{1,9}$/.test(sequence) ? Number(sequence) : undefined;
 }
 
+/**
+ * A scientific name written the way every list writes one: the genus with a
+ * capital letter, the rest in lower case, one space between words.
+ */
+function toScientificName(written: string): string {
+  const [genus = '', ...rest] = written
+    .toLowerCase()
+    .split(/[\s_+-]+/)
+    .filter(Boolean);
+  return [genus.charAt(0).toUpperCase() + genus.slice(1), ...rest].join(' ');
+}
+
 /** The scientific name of an order or family, as a query parameter. */
 const taxonFilter = (name: 'order' | 'family', example: string) =>
   z
@@ -109,12 +121,25 @@ const getListSpecies = createRoute({
   tags: ['Name lists'],
   summary: 'List the species in a name list',
   description:
-    'The species a list names, in the list’s taxonomic sequence, a page at a time. `family` or `order` narrows it to one family or order.',
+    'The species a list names, in the list’s taxonomic sequence, a page at a time. `family` or `order` narrows it to one family or order, and `scientificName` to one species: the way from a scientific name to its Avibase ID.',
   request: {
     params: z.object({ listId: ListId }),
     query: z.object({
       family: taxonFilter('family', 'Anatidae'),
       order: taxonFilter('order', 'Anseriformes'),
+      scientificName: z
+        .string()
+        .regex(/^[A-Za-z _+-]{0,100}$/)
+        .regex(/[A-Za-z]/)
+        .transform(toScientificName)
+        .optional()
+        .openapi({
+          param: { name: 'scientificName', in: 'query' },
+          type: 'string',
+          description:
+            'Only the species with this scientific name. Case does not matter, and a hyphen, underscore or plus separates words as a space does: `gavia-immer` finds *Gavia immer*. A list has a scientific name once, so the answer holds the species or nothing.',
+          example: 'Gavia immer',
+        }),
       limit: z
         .string()
         // Digits only: a coerced number would also take `1e2` and `0x10`.
@@ -159,7 +184,8 @@ export function addNameListSpecies(app: OpenAPIHono, db: Db) {
   app.openapi(getListSpecies, async (c) => {
     const { listId } = c.req.valid('param');
     if (listId === CURRENT) return redirectToCurrent(c, db);
-    const { family, order, limit, cursor } = c.req.valid('query');
+    const { family, order, scientificName, limit, cursor } =
+      c.req.valid('query');
     const after = cursor === undefined ? 0 : fromCursor(cursor);
     if (after === undefined) {
       return problem(
@@ -176,6 +202,7 @@ export function addNameListSpecies(app: OpenAPIHono, db: Db) {
         limit,
         family,
         order,
+        scientificName,
       }),
     ]);
     if (!exists) return listNotFound(c, listId);

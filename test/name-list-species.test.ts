@@ -102,6 +102,50 @@ describe('a name list’s species, orders and families', () => {
     expect(none.body).toEqual({ data: [], nextCursor: null });
   });
 
+  it('finds a species by its scientific name, however it is written', async () => {
+    const found = await get(
+      '/v1/name-lists/1.0.0/species?scientificName=Gavia%20immer'
+    );
+    expect(found.body).toEqual({
+      data: [
+        expect.objectContaining({
+          avibaseId: 'avibase-0000000B',
+          norwegianName: 'islom',
+        }),
+      ],
+      nextCursor: null,
+    });
+
+    const earlier = await get(
+      '/v1/name-lists/ioc-14.1/species?scientificName=Cygnus%20buccinator'
+    );
+    expect(earlier.body).toMatchObject({
+      data: [
+        { norwegianName: 'trompetersvane', avibaseId: 'avibase-0000000A' },
+      ],
+    });
+
+    for (const name of [
+      'gavia immer',
+      'GAVIA IMMER',
+      'gavia-immer',
+      'gavia_immer',
+      ' Gavia  immer ',
+    ]) {
+      const same = await get(
+        `/v1/name-lists/1.0.0/species?scientificName=${encodeURIComponent(name)}`
+      );
+      expect(same.body).toEqual(found.body);
+    }
+
+    for (const name of ['Gavia', 'Strix aluco']) {
+      const none = await get(
+        `/v1/name-lists/1.0.0/species?scientificName=${encodeURIComponent(name)}`
+      );
+      expect(none.body).toEqual({ data: [], nextCursor: null });
+    }
+  });
+
   it('gives an earlier list’s species our link to an Avibase ID, where there is one', async () => {
     const { body } = await get('/v1/name-lists/ioc-14.1/species');
 
@@ -190,6 +234,18 @@ describe('a name list’s species, orders and families', () => {
         'Location'
       )
     ).toBe('/v1/name-lists/1.0.0/families');
+  });
+
+  it('answers 400 for a scientific name that is not one', async () => {
+    for (const name of ['', '---', 'Gavia immer!', 'x'.repeat(101)]) {
+      expect(
+        (
+          await app.request(
+            `/v1/name-lists/1.0.0/species?scientificName=${encodeURIComponent(name)}`
+          )
+        ).status
+      ).toBe(400);
+    }
   });
 
   it('answers 404 under an unknown list and 400 for a malformed parameter', async () => {

@@ -38,11 +38,30 @@ curl https://api.birdlife.no/v1/species/avibase-B86C504C
 
 \`names\` is shortened here; the answer has one entry for each list that has the species.
 
-There is no search by name yet. To find a species' Avibase ID, read it from a list, as below. The ID is written exactly as given: \`avibase-\` and eight hexadecimal digits, with capital letters.
+The ID is written exactly as given: \`avibase-\` and eight hexadecimal digits, with capital letters.
 
-### The species of a family
+### From a scientific name to an Avibase ID
+
+Look the name up in a list. A list has a scientific name once, so \`data\` holds that species, or nothing when the list does not have the name.
 
 \`current\` stands for the official list and redirects to it, so follow redirects (\`-L\`).
+
+\`\`\`bash
+curl -L "https://api.birdlife.no/v1/name-lists/current/species?scientificName=Gavia%20immer"
+\`\`\`
+
+\`\`\`json
+{
+  "data": [
+    { "sequence": 1729, "avibaseId": "avibase-7E022378", "scientificName": "Gavia immer", "norwegianName": "islom", "englishName": "Common Loon", "order": "Gaviiformes", "family": "Gaviidae", "note": null }
+  ],
+  "nextCursor": null
+}
+\`\`\`
+
+Case does not matter, and \`gavia-immer\` or \`gavia_immer\` works as well; the answer gives the name as the list writes it. A scientific name does not always stay with one species: when AviList splits a species, one part can keep the old name. Look a name up in the list it comes from, then follow the species by its Avibase ID. There is no search by Norwegian or English name yet.
+
+### The species of a family
 
 \`\`\`bash
 curl -L "https://api.birdlife.no/v1/name-lists/current/species?family=Gaviidae"
