@@ -2,3 +2,4 @@ pnpm-lock.yaml
 migrations/meta/
 CHANGELOG.md
 .release-please-manifest.json
+.all-contributorsrc
